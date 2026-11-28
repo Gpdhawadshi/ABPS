@@ -6,6 +6,8 @@
 <title>ABPS</title>
 <meta name="theme-color" content="#1d6b3b" id="tc">
 <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231d6b3b'/%3E%3Ccircle cx='256' cy='230' r='140' fill='%23fff' stroke='%23f4b73f' stroke-width='10'/%3E%3Cpath d='M190 232l50 54 85-100' fill='none' stroke='%231d6b3b' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1298,7 +1300,7 @@ function instUI(){
   $('inst').classList.add('show');
   if(dp){ $('instBtn').textContent='इन्स्टॉल करा'; }
   else if(isIOS){ $('instTxt').textContent='Safari मध्ये खालच्या Share बटणावर दाबा, मग "Add to Home Screen" निवडा.'; $('instBtn').style.display='none'; }
-  else { $('instTxt').textContent='Chrome मध्ये उघडा, मग वर उजवीकडे ⋮ मेनूमध्ये "Install app" / "Add to Home screen" दाबा.'; $('instBtn').textContent='कसे?'; }
+  else { $('instTxt').textContent='Chrome मध्ये उघडा, मग वर उजवीकडे ⋮ मेनूमध्ये "Install app" दाबा ("Add to Home screen" नको – ते फक्त शॉर्टकट बनवते).'; $('instBtn').textContent='कसे?'; }
 }
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); dp=e; gReady(); if(ME) instUI(); });
 window.addEventListener('appinstalled',()=>{ $('inst').classList.remove('show'); gDone(); show('✔ ABPS ॲप इन्स्टॉल झाले – Home screen वर पाहा','ok'); });
@@ -1311,7 +1313,7 @@ function gReady(){ if(!$('gate').classList.contains('show')) return; $('gBtn').d
 function gManual(){
   $('gBtn').style.display='none';
   if(isIOS){ $('gTxt').textContent='iPhone/iPad वर Apple स्वतः इन्स्टॉल करू देत नाही. फक्त ३ टॅप:'; $('gIos').style.display='block'; }
-  else { $('gTxt').textContent='Chrome मध्ये वर उजवीकडे ⋮ मेनू दाबा, मग \"Install app\" किंवा \"Add to Home screen\" निवडा. (ॲप आधीच इन्स्टॉल असेल तर Home screen वरील ABPS आयकॉनवर दाबा.)'; }
+  else { $('gTxt').textContent='Chrome मध्ये वर उजवीकडे ⋮ मेनू दाबा आणि \"Install app\" निवडा. (\"Add to Home screen\" वापरू नका – ते फक्त शॉर्टकट बनवते.) ॲप आधीच इन्स्टॉल असेल तर Home screen वरील ABPS आयकॉनवर दाबा.'; }
 }
 function gDone(){
   if(!$('gate').classList.contains('show')) return;
