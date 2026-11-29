@@ -21,6 +21,7 @@
 body[data-tab="2"]{--ac:var(--c2)}
 body[data-tab="3"]{--ac:var(--c4)}
 body[data-tab="4"]{--ac:var(--c5)}
+body[data-tab="5"]{--ac:var(--c3)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans Devanagari","Mukta",system-ui,sans-serif;padding-bottom:90px}
 header{background:var(--ac);color:var(--on);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;gap:12px;align-items:center;transition:background .2s}
@@ -45,10 +46,19 @@ nav button{flex:1 1 22%;min-width:74px;padding:10px 4px;border:2px solid;backgro
 #n2{color:var(--c2);border-color:var(--c2)}
 #n3{color:var(--c4);border-color:var(--c4)}
 #n4{color:var(--c5);border-color:var(--c5)}
+#n5{color:var(--c3);border-color:var(--c3)}
 #n1.on{background:var(--c1);color:var(--on)}
 #n2.on{background:var(--c2);color:var(--on)}
 #n3.on{background:var(--c4);color:var(--on)}
 #n4.on{background:var(--c5);color:var(--on)}
+#n5.on{background:var(--c3);color:var(--on)}
+.a5row{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border:1px solid var(--bd);border-left:5px solid var(--c3);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.a5row small{display:block;color:var(--mu);margin-top:2px}
+.a5tog{display:flex;gap:8px;margin:0 0 8px}.a5tog button{flex:1;padding:10px;border:2px solid var(--c3);border-radius:10px;background:var(--card);color:var(--c3);font:inherit;font-weight:700;cursor:pointer}.a5tog button.on{background:var(--c3);color:var(--on)}
+.a5card{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:10px 12px;margin-bottom:10px}
+.a5card h4{margin:0 0 6px;font-size:1rem}
+.a5card .tw{max-height:320px;overflow:auto;margin-top:8px}
+#apd form{display:flex;flex-direction:column;gap:8px}
 fieldset{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:0 0 12px;padding:12px 14px}
 legend{font-weight:700;padding:0 6px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -212,6 +222,7 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
 </form>
 </section>
 
+<dialog id="apd"><form id="apf" autocomplete="off"><h3 style="margin:0">Admin</h3><label for="app">PIN</label><input id="app" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="ape"></div><button class="btn" type="submit" id="apb">लॉगिन</button><button class="btn b3" type="button" id="apc" style="margin:0">रद्द</button></form></dialog>
 <div id="gate" role="dialog" aria-modal="true" aria-label="ॲप इन्स्टॉल">
  <img src="icon-192.png" alt="" onerror="this.style.display='none'">
  <h2>ABPS ॲप</h2>
@@ -227,7 +238,7 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
  <button id="instBtn" type="button">इन्स्टॉल करा</button>
  <button class="x" id="instX" type="button" aria-label="बंद करा">✕</button>
 </div>
-<nav><button id="n1" class="on">नोंदणी</button><button id="n2">Excel</button><button id="n3">दुरुस्ती</button><button id="n4">मोबाईल</button></nav>
+<nav><button id="n1" class="on">नोंदणी</button><button id="n2">Excel</button><button id="n3">दुरुस्ती</button><button id="n4">मोबाईल</button><button id="n5" style="display:none">👥 कर्मचारी</button></nav>
 
 <section id="p1">
 <div id="eb"><div id="ebt"></div><button id="ebx" type="button">रद्द</button></div>
@@ -314,9 +325,10 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
  <div><label for="xg">ग्रामपंचायत (English) – ऐच्छिक</label><input id="xg" list="dxg" placeholder="रिकामी = सर्व"></div>
  <div><label for="xv">गाव</label><select id="xv"><option value="">सर्व गावे</option></select></div>
 </div>
-<p class="hint">Aadhaar व Account (Bank) अशा दोन वेगळ्या फाइल डाउनलोड होतात. <b>सर्व रिकामे ठेवल्यास शीटमधील सर्व नोंदी</b> मिळतात (कोणतीही गाळणी नाही). खाली दिसणारी संख्या शीटशी जुळवून पाहा.</p>
+<p class="hint">Aadhaar, Account (Bank) व मजुराचा मोबाईल अशा वेगळ्या फाइल डाउनलोड होतात. <b>सर्व रिकामे ठेवल्यास शीटमधील सर्व नोंदी</b> मिळतात (कोणतीही गाळणी नाही). खाली दिसणारी संख्या शीटशी जुळवून पाहा.</p>
 <button class="btn" id="xa" type="button">Aadhaar फाइल डाउनलोड करा</button>
 <button class="btn b3" id="xb" type="button">Account (Bank) फाइल डाउनलोड करा</button>
+<button class="btn" id="xm2" type="button" style="background:var(--c4);color:var(--on)">📱 मजुराचा मोबाईल फाइल डाउनलोड करा</button>
 <div id="xm" class="hint"></div>
 <button class="btn" id="xdg" type="button" style="margin-top:10px;background:var(--c4);color:var(--on)">🔍 डेटा कुठे आहे ते तपासा</button>
 <pre id="xd" class="hint" style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0"></pre>
@@ -357,6 +369,21 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
 <div class="hint" id="pvm">निवडलेल्या गावात ज्या नोंदी <span id="pvwho">तुम्ही</span> केल्या त्याच PDF मध्ये येतात – नाव, जॉबकार्ड, अर्जदार क्र., आधार (शेवटचे ४ अंक), मोबाईल, बँक. प्रिंट विंडो उघडल्यावर "Save as PDF" निवडा.</div>
 </fieldset>
 <div id="ll" class="scl"></div>
+</section>
+<section id="p5" class="hide">
+ <fieldset id="a5main"><legend>👥 कर्मचारी व काम (फक्त Admin)</legend>
+  <div id="a5sum" class="hint" style="font-size:.95rem;color:var(--tx);font-weight:700"></div>
+  <div id="a5on" class="hint"></div>
+  <div class="a5tog" style="margin-top:10px"><button type="button" id="a5u" class="on">कर्मचारीवार</button><button type="button" id="a5g">ग्रामपंचायतवार</button></div>
+  <input id="a5q" placeholder="शोधा (ग्रामपंचायत / नाव)" autocomplete="off" style="margin-bottom:8px">
+  <div id="a5m" class="hint"></div>
+  <div id="a5l"></div>
+ </fieldset>
+ <fieldset id="a5d" class="hide"><legend id="a5dt"></legend>
+  <button class="btn b3" id="a5b" type="button" style="margin:0 0 10px">← मागे</button>
+  <div id="a5dm" class="hint"></div>
+  <div id="a5f"></div>
+ </fieldset>
 </section>
 <section id="p4" class="hide">
 <fieldset><legend>ठिकाण निवडा</legend>
@@ -500,7 +527,7 @@ $('cf').addEventListener('submit',async ev=>{
 });
 function logout(forced){ localStorage.removeItem('me'); ME=null; EDIT=null; resetScope(); GP=(ls('init')||{gp:[]}).gp||[]; showLogin(forced?'लॉगिन अवैध झाले – पुन्हा लॉगिन करा':''); }
 $('lo').onclick=()=>logout(false);
-function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
+function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('n5').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
   $('p3t').textContent=ME.role==='admin'?'सर्व नोंदी / दुरुस्ती':'माझ्या नोंदी / दुरुस्ती';
   const adm=ME.role==='admin';
   $('lql').textContent=adm?'शोधा (नाव, आधार, Family ID, मोबाईल, गाव…)':'शोधा (नाव, आधार, Family ID, मोबाईल)';
@@ -818,11 +845,85 @@ $('lq').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault();
 let mmShown=false;
 function tab(n){
   document.body.dataset.tab=n;
-  [1,2,3,4].forEach(i=>{ $('n'+i).classList.toggle('on',i===n); $('p'+i).classList.toggle('hide',i!==n); });
+  [1,2,3,4,5].forEach(i=>{ $('n'+i).classList.toggle('on',i===n); $('p'+i).classList.toggle('hide',i!==n); });
   $('tc').content=getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#1d6b3b';
+  if(n===5 && ME && ME.role==='admin') a5Load();
   if(n===4 && ME){ mobInit(); if(!wKey && $('mg').value.trim()) $('mg').dispatchEvent(new Event('input')); }
 }
-$('n1').onclick=()=>tab(1); $('n2').onclick=()=>tab(2); $('n3').onclick=()=>tab(3); $('n4').onclick=()=>tab(4);
+// ===== Admin: लोगो ७ वेळा दाबा → PIN → कर्मचारी / ग्रामपंचायतवार काम =====
+let _lt=0,_ltT=0;
+function logoTap(){ const n=Date.now(); if(n-_ltT>5000) _lt=0; _ltT=n; if(++_lt>=7){ _lt=0; $('ape').textContent=''; $('app').value=''; $('apd').showModal(); setTimeout(()=>$('app').focus(),50); } }
+$('hdr').querySelector('img').addEventListener('click',logoTap); $('hdr').querySelector('h1').addEventListener('click',logoTap);
+$('apc').onclick=()=>$('apd').close();
+$('app').addEventListener('input',()=>{ $('app').value=$('app').value.replace(/\D/g,'').slice(0,6); });
+$('apf').addEventListener('submit',async ev=>{
+  ev.preventDefault(); const p=$('app').value.trim(), E=t=>{ $('ape').textContent=t; };
+  if(!p) return E('PIN टाका'); if(urlMissing()) return E('सर्व्हर URL सेट नाही');
+  $('apb').disabled=true; E('तपासत आहे…');
+  try{
+    const post0=o=>fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+    const r=await post0({action:'adminpin',p});
+    if(!r.ok){ E(r.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':(r.error==='auth'?'PIN चुकीचा':'अयशस्वी – नवीन Code.gs Deploy केली आहे का ते तपासा')); }
+    else{
+      const x=await post0({action:'login',u:r.u,p});
+      if(x.ok && x.role==='admin'){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],jilha:'',taluka:'',gp:''}; localStorage.removeItem('me'); $('app').value=''; $('apd').close(); startApp(); tab(5); }
+      else E('लॉगिन अयशस्वी');
+    }
+  }catch(e){ E('इंटरनेट/URL तपासा'); }
+  $('apb').disabled=false;
+});
+let A5={users:[],gps:[],mode:'u'};
+$('a5u').onclick=()=>{ A5.mode='u'; a5Render(); }; $('a5g').onclick=()=>{ A5.mode='g'; a5Render(); }; $('a5q').addEventListener('input',a5Render);
+$('a5b').onclick=()=>{ $('a5d').classList.add('hide'); $('a5main').classList.remove('hide'); };
+async function a5Load(){
+  $('a5d').classList.add('hide'); $('a5main').classList.remove('hide'); $('a5m').textContent='आणत आहे…';
+  try{
+    const r=await post({action:'adminstats'});
+    if(!r.ok||!Array.isArray(r.users)){ $('a5m').textContent='⚠ नवीन Code.gs Deploy करा (Deploy → Manage deployments → Edit → New version)'; return; }
+    A5.users=r.users; A5.gps=r.gps; $('a5m').textContent='';
+    $('a5sum').textContent=`नोंदणी झालेले कर्मचारी: ${r.total} • आता लॉगिन (ऑनलाइन): ${r.online.length}`;
+    $('a5on').textContent=r.online.length?('🟢 ऑनलाइन: '+r.online.map(x=>x.gp+' – '+x.name).join(' | ')):'सध्या कोणीही ऑनलाइन नाही';
+    a5Render();
+  }catch(e){ if(e.message!=='auth') $('a5m').textContent='अयशस्वी – इंटरनेट/URL तपासा'; }
+}
+function a5Render(){
+  const q=$('a5q').value.trim().toLowerCase(), box=$('a5l'); box.innerHTML='';
+  $('a5u').classList.toggle('on',A5.mode==='u'); $('a5g').classList.toggle('on',A5.mode==='g');
+  const arr=(A5.mode==='u'?A5.users:A5.gps).filter(x=>!q||((x.gpM||'')+' '+(x.gp||'')+' '+(x.name||'')+' '+(x.users||[]).join(' ')).toLowerCase().includes(q));
+  arr.forEach(x=>{
+    const b=document.createElement('button'); b.type='button'; b.className='a5row';
+    const t=document.createElement('b'); t.textContent=(x.on?'🟢 ':'')+(x.gpM||x.gp||'(ग्रामपंचायत नाही)')+' – '+(A5.mode==='u'?x.name:((x.users&&x.users.join(', '))||'—'));
+    const s=document.createElement('small'); s.textContent=`📱 मोबाईल ${x.m} • 🏦 Account ${x.b} • 🪪 Aadhaar ${x.a}`;
+    b.append(t,s); b.onclick=()=>a5Open(x); box.appendChild(b);
+  });
+  if(!arr.length) box.textContent='काही सापडले नाही';
+}
+async function a5Open(x){
+  $('a5main').classList.add('hide'); $('a5d').classList.remove('hide'); $('a5f').innerHTML=''; $('a5dt').textContent=(x.gpM||x.gp||'')+(A5.mode==='u'?' – '+x.name:''); $('a5dm').textContent='आणत आहे…'; window.scrollTo(0,0);
+  try{
+    const r=await post({action:'adminfiles',by:A5.mode==='u'?'user':'gp',id:x.id});
+    if(!r.ok){ $('a5dm').textContent='⚠ नवीन Code.gs Deploy करा'; return; }
+    $('a5dm').textContent=''; $('a5dt').textContent=r.title;
+    a5Card('📱','मोबाईल नोंदी (Mobile)',r.m,r.title+'_Mobile','MobileEntries');
+    a5Card('🏦','Account नोंदी',r.b,r.title+'_Account','AccountEntries');
+    a5Card('🪪','Aadhaar नोंदी',r.a,r.title+'_Aadhaar','AadhaarEntries');
+  }catch(e){ if(e.message!=='auth') $('a5dm').textContent='अयशस्वी – इंटरनेट/URL तपासा'; }
+}
+function a5Card(icon,label,rows,fname,sheet){
+  const n=rows.length-1, c=document.createElement('div'); c.className='a5card';
+  const h4=document.createElement('h4'); h4.textContent=`${icon} ${label} – ${n} नोंदी`; c.appendChild(h4);
+  if(n<1){ const p=document.createElement('div'); p.className='hint'; p.textContent='या विभागात नोंदी नाहीत'; c.appendChild(p); $('a5f').appendChild(c); return; }
+  const dl=document.createElement('button'); dl.type='button'; dl.className='btn'; dl.textContent='⬇ Excel फाइल डाउनलोड करा';
+  dl.onclick=()=>{ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[22,30,28,18].map(w=>({wch:w})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,sheet); XLSX.writeFile(wb,fname.replace(/[\\/:*?"<>|]/g,'_')+'.xlsx'); };
+  c.appendChild(dl);
+  const d=document.createElement('details'); d.style.marginTop='8px'; const sm=document.createElement('summary'); sm.textContent='फाइल इथे पाहा'; d.appendChild(sm);
+  const tw=document.createElement('div'); tw.className='tw'; const tb=document.createElement('table'); const lim=Math.min(rows.length,301);
+  rows.slice(0,lim).forEach((r,i)=>{ const tr=document.createElement('tr'); r.forEach(v=>{ const td=document.createElement(i?'td':'th'); td.textContent=v; tr.appendChild(td); }); tb.appendChild(tr); });
+  tw.appendChild(tb); d.appendChild(tw);
+  if(rows.length>lim){ const m=document.createElement('div'); m.className='hint'; m.textContent=`पहिल्या ${lim-1} ओळी दिसत आहेत – पूर्ण यादी Excel मध्ये मिळेल`; d.appendChild(m); }
+  c.appendChild(d); $('a5f').appendChild(c);
+}
+$('n1').onclick=()=>tab(1); $('n2').onclick=()=>tab(2); $('n3').onclick=()=>tab(3); $('n4').onclick=()=>tab(4); $('n5').onclick=()=>tab(5);
 
 // ===== माझी PDF (गावनिहाय) – दुरुस्ती टॅब =====
 async function loadMyVillages(){
@@ -1006,7 +1107,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-11-25-e';
+const SRV_VER='2026-11-29-b';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -1020,14 +1121,17 @@ async function dl(kind){
   try{
     const r=await post({action:'export',jilha:j,taluka:t,gp:g,village:v});
     if(!r.ok){ $('xm').textContent='फक्त Admin ला डाउनलोड करता येते'; return; }
-    const rows=r[kind], total=kind==='a'?r.totalA:r.totalB, n=rows.length-1, pre=srvNote(r);
+    if(kind==='m' && !r.m){ $('xm').textContent='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या.'; return; }
+    const rows=r[kind], total=kind==='a'?r.totalA:kind==='b'?r.totalB:r.totalM, n=rows.length-1, pre=srvNote(r);
     let warn='';
     if(r.unknown && r.unknown.length && kind==='a') warn=` ⚠ ${r.unknown.reduce((s,x)=>s+x.n,0)} नोंदींची ग्रामपंचायत नावे GP_List शी जुळत नाहीत (त्याही यात जोडल्या आहेत): `+r.unknown.map(x=>`${x.gp} (${x.n})`).join(', ')+'.';
     else if(n<total) warn=` (शीटमध्ये एकूण ${total} आहेत; बाकी तुमच्या निवडीबाहेर – सर्व हवे असतील तर निवड रिकामी ठेवा)`;
     if(rows.length<2){ $('xm').textContent=pre+'या निवडीसाठी नोंदी नाहीत. शीटमध्ये एकूण '+total+' नोंदी आहेत.'+warn; return; }
     const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),kind==='a'?'Aadhaar Data':'Bank Data');
-    const nm=(v||g||t||j||'सर्व').replace(/[\\/:*?"<>|]/g,'_')+(kind==='a'?'_Aadhaar.xlsx':'_Account.xlsx');
+    const wsx=XLSX.utils.aoa_to_sheet(rows);
+    if(kind==='m') wsx['!cols']=[22,18,28,30,16].map(w=>({wch:w}));   // नमुना फाइलप्रमाणे स्तंभ रुंदी
+    XLSX.utils.book_append_sheet(wb,wsx,kind==='a'?'Aadhaar Data':kind==='b'?'Bank Data':'WorkerMobile');
+    const nm=(v||g||t||j||'सर्व').replace(/[\\/:*?"<>|]/g,'_')+(kind==='a'?'_Aadhaar.xlsx':kind==='b'?'_Account.xlsx':'_WorkerMobile.xlsx');
     XLSX.writeFile(wb,nm); $('xm').textContent=pre+`${n} नोंदी डाउनलोड झाल्या (शीटमध्ये एकूण ${total}): ${nm}.`+warn;
   }catch(e){ if(e.message!=='auth') $('xm').textContent='डाउनलोड अयशस्वी – इंटरनेट/URL तपासा'; }
 }
@@ -1047,7 +1151,7 @@ $('xdg').onclick=async()=>{
     box.textContent=L.join('\n');
   }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
 };
-$('xa').onclick=()=>dl('a'); $('xb').onclick=()=>dl('b');
+$('xa').onclick=()=>dl('a'); $('xb').onclick=()=>dl('b'); $('xm2').onclick=()=>dl('m');
 
 // ===== मजूर यादी (Workers शीट) – एकदा आणून साठवतो =====
 const WC=new Map();
