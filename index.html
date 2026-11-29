@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ABPS">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
 :root{--bg:#f3f1e8;--card:#fffdf7;--tx:#1e2b20;--mu:#5d6a5f;--bd:#c9d1c3;--er:#b3261e;--on:#fff;
  --c1:#1d6b3b;--c2:#1b5fa8;--c3:#b85c00;--c4:#7a3fb0;--c5:#0e7c86;--ac:var(--c1)}
@@ -59,6 +60,15 @@ nav button{flex:1 1 22%;min-width:74px;padding:10px 4px;border:2px solid;backgro
 .a5card h4{margin:0 0 6px;font-size:1rem}
 .a5card .tw{max-height:320px;overflow:auto;margin-top:8px}
 #apd form{display:flex;flex-direction:column;gap:8px}
+#dview{display:none;position:fixed;inset:0;z-index:9000;background:#fff;color:#000;overflow:auto}
+#dview.show{display:block}
+#dvbar{position:sticky;top:0;display:flex;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:#e9e9e9;border-bottom:1px solid #999}
+#dvbar button{flex:1;padding:11px 6px;border:0;border-radius:8px;background:#1d6b3b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#dvbar #dvx{background:#b3261e}
+#dvdoc{padding:14px 12px;color:#000;background:#fff}
+#dvdoc h2{margin:0 0 2px;font-size:1.15rem}#dvdoc p{margin:0 0 10px;font-size:.85rem;color:#333}
+#dvdoc table{width:100%;border-collapse:collapse;font-size:.85rem}#dvdoc th,#dvdoc td{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top;color:#000}#dvdoc th{background:#e9e9e9}
+#dvdoc thead{display:table-header-group}
 fieldset{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:0 0 12px;padding:12px 14px}
 legend{font-weight:700;padding:0 6px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -222,6 +232,7 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
 </form>
 </section>
 
+<div id="dview"><div id="dvbar"><button type="button" id="dvp">🖨 प्रिंट</button><button type="button" id="dvs">💾 PDF सेव्ह करा</button><button type="button" id="dvx">✖ बंद</button></div><div id="dvdoc"></div></div>
 <dialog id="apd"><form id="apf" autocomplete="off"><h3 style="margin:0">Admin</h3><label for="app">PIN</label><input id="app" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="ape"></div><button class="btn" type="submit" id="apb">लॉगिन</button><button class="btn b3" type="button" id="apc" style="margin:0">रद्द</button></form></dialog>
 <div id="gate" role="dialog" aria-modal="true" aria-label="ॲप इन्स्टॉल">
  <img src="icon-192.png" alt="" onerror="this.style.display='none'">
@@ -850,6 +861,38 @@ function tab(n){
   if(n===5 && ME && ME.role==='admin') a5Load();
   if(n===4 && ME){ mobInit(); if(!wKey && $('mg').value.trim()) $('mg').dispatchEvent(new Event('input')); }
 }
+// ===== नमुना फाइलप्रमाणे Excel (Calibri 11, ठळक + मध्यवर्ती + बॉर्डर असलेले हेडर, ठरलेली रुंदी) =====
+async function saveStyled(rows,sheet,widths,fname){
+  if(!window.ExcelJS){ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=widths.map(w=>({wch:w})); const wb0=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb0,ws,sheet); XLSX.writeFile(wb0,fname); return; }
+  const wb=new ExcelJS.Workbook(), ws=wb.addWorksheet(sheet); ws.columns=widths.map(w=>({width:w}));
+  rows.forEach(r=>ws.addRow(r));
+  const th={style:'thin'};
+  ws.getRow(1).eachCell(c=>{ c.font={name:'Calibri',size:11,bold:true}; c.alignment={horizontal:'center',vertical:'middle'}; c.border={top:th,left:th,bottom:th,right:th}; });
+  const buf=await wb.xlsx.writeBuffer(), a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=fname; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
+}
+// ===== फाइलची PDF: थेट उघडते (पाहा) → प्रिंट / PDF म्हणून सेव्ह =====
+let DV=null;
+function openDoc(title,label,rows,fname){
+  const n=rows.length-1, d=new Date(), pad=x=>String(x).padStart(2,'0'), today=`${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}`;
+  const doc=$('dvdoc'); doc.innerHTML='';
+  const h2=document.createElement('h2'); h2.textContent=label+' – '+title; doc.appendChild(h2);
+  const p=document.createElement('p'); p.textContent=`ABPS • VB-G RAM G • एकूण ${n} नोंदी • दिनांक: ${today}`; doc.appendChild(p);
+  const tb=document.createElement('table'), th=document.createElement('thead'), tbd=document.createElement('tbody');
+  rows.forEach((r,i)=>{ const tr=document.createElement('tr'); r.forEach(v=>{ const td=document.createElement(i?'td':'th'); td.textContent=v; tr.appendChild(td); }); (i?tbd:th).appendChild(tr); });
+  tb.appendChild(th); tb.appendChild(tbd); doc.appendChild(tb);
+  DV={fname:(fname||'ABPS').replace(/[\\/:*?"<>|]/g,'_')};
+  $('dview').classList.add('show'); document.body.style.overflow='hidden'; $('dview').scrollTop=0;
+}
+function printDoc(save){
+  if(!DV) return; $('pv').innerHTML=$('dvdoc').innerHTML; document.title=DV.fname;
+  if(save) show('प्रिंट विंडोमध्ये "Save as PDF" / "PDF म्हणून सेव्ह करा" निवडा','ok');
+  document.body.classList.add('printing'); setTimeout(()=>window.print(),350);
+}
+$('dvp').onclick=()=>printDoc(false); $('dvs').onclick=()=>printDoc(true);
+$('dvx').onclick=()=>{ $('dview').classList.remove('show'); document.body.style.overflow=''; DV=null; };
+
 // ===== Admin: लोगो ७ वेळा दाबा → PIN → कर्मचारी / ग्रामपंचायतवार काम =====
 let _lt=0,_ltT=0;
 function logoTap(){ const n=Date.now(); if(n-_ltT>5000) _lt=0; _ltT=n; if(++_lt>=7){ _lt=0; $('ape').textContent=''; $('app').value=''; $('apd').showModal(); setTimeout(()=>$('app').focus(),50); } }
@@ -915,7 +958,8 @@ function a5Card(icon,label,rows,fname,sheet){
   if(n<1){ const p=document.createElement('div'); p.className='hint'; p.textContent='या विभागात नोंदी नाहीत'; c.appendChild(p); $('a5f').appendChild(c); return; }
   const dl=document.createElement('button'); dl.type='button'; dl.className='btn'; dl.textContent='⬇ Excel फाइल डाउनलोड करा';
   dl.onclick=()=>{ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[22,30,28,18].map(w=>({wch:w})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,sheet); XLSX.writeFile(wb,fname.replace(/[\\/:*?"<>|]/g,'_')+'.xlsx'); };
-  c.appendChild(dl);
+  const pd=document.createElement('button'); pd.type='button'; pd.className='btn b3'; pd.textContent='📄 PDF पाहा / प्रिंट / सेव्ह'; pd.onclick=()=>openDoc($('a5dt').textContent,label,rows,fname);
+  c.appendChild(dl); c.appendChild(pd);
   const d=document.createElement('details'); d.style.marginTop='8px'; const sm=document.createElement('summary'); sm.textContent='फाइल इथे पाहा'; d.appendChild(sm);
   const tw=document.createElement('div'); tw.className='tw'; const tb=document.createElement('table'); const lim=Math.min(rows.length,301);
   rows.slice(0,lim).forEach((r,i)=>{ const tr=document.createElement('tr'); r.forEach(v=>{ const td=document.createElement(i?'td':'th'); td.textContent=v; tr.appendChild(td); }); tb.appendChild(tr); });
@@ -1107,7 +1151,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-11-29-b';
+const SRV_VER='2026-11-29-c';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -1127,12 +1171,9 @@ async function dl(kind){
     if(r.unknown && r.unknown.length && kind==='a') warn=` ⚠ ${r.unknown.reduce((s,x)=>s+x.n,0)} नोंदींची ग्रामपंचायत नावे GP_List शी जुळत नाहीत (त्याही यात जोडल्या आहेत): `+r.unknown.map(x=>`${x.gp} (${x.n})`).join(', ')+'.';
     else if(n<total) warn=` (शीटमध्ये एकूण ${total} आहेत; बाकी तुमच्या निवडीबाहेर – सर्व हवे असतील तर निवड रिकामी ठेवा)`;
     if(rows.length<2){ $('xm').textContent=pre+'या निवडीसाठी नोंदी नाहीत. शीटमध्ये एकूण '+total+' नोंदी आहेत.'+warn; return; }
-    const wb=XLSX.utils.book_new();
-    const wsx=XLSX.utils.aoa_to_sheet(rows);
-    if(kind==='m') wsx['!cols']=[22,18,28,30,16].map(w=>({wch:w}));   // नमुना फाइलप्रमाणे स्तंभ रुंदी
-    XLSX.utils.book_append_sheet(wb,wsx,kind==='a'?'Aadhaar Data':kind==='b'?'Bank Data':'WorkerMobile');
     const nm=(v||g||t||j||'सर्व').replace(/[\\/:*?"<>|]/g,'_')+(kind==='a'?'_Aadhaar.xlsx':kind==='b'?'_Account.xlsx':'_WorkerMobile.xlsx');
-    XLSX.writeFile(wb,nm); $('xm').textContent=pre+`${n} नोंदी डाउनलोड झाल्या (शीटमध्ये एकूण ${total}): ${nm}.`+warn;
+    await saveStyled(rows, kind==='m'?'WorkerMobile':'Sheet', kind==='m'?[22,18,28,30,16]:Array(kind==='a'?7:9).fill(24), nm);   // नमुना फाइलप्रमाणे: शीट 'Sheet', ठळक मध्यवर्ती हेडर, रुंदी
+     $('xm').textContent=pre+`${n} नोंदी डाउनलोड झाल्या (शीटमध्ये एकूण ${total}): ${nm}.`+warn;
   }catch(e){ if(e.message!=='auth') $('xm').textContent='डाउनलोड अयशस्वी – इंटरनेट/URL तपासा'; }
 }
 $('xdg').onclick=async()=>{
