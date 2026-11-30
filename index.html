@@ -233,7 +233,7 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
 </section>
 
 <div id="dview"><div id="dvbar"><button type="button" id="dvp">🖨 प्रिंट</button><button type="button" id="dvs">💾 PDF सेव्ह करा</button><button type="button" id="dvx">✖ बंद</button></div><div id="dvdoc"></div></div>
-<dialog id="apd"><form id="apf" autocomplete="off"><h3 style="margin:0">Admin</h3><label for="app">PIN</label><input id="app" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="ape"></div><button class="btn" type="submit" id="apb">लॉगिन</button><button class="btn b3" type="button" id="apc" style="margin:0">रद्द</button></form></dialog>
+<dialog id="apd"><form id="apf" autocomplete="off"><h3 style="margin:0">Developer</h3><label for="app">PIN</label><input id="app" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="ape"></div><button class="btn" type="submit" id="apb">लॉगिन</button><button class="btn b3" type="button" id="apc" style="margin:0">रद्द</button></form></dialog>
 <div id="gate" role="dialog" aria-modal="true" aria-label="ॲप इन्स्टॉल">
  <img src="icon-192.png" alt="" onerror="this.style.display='none'">
  <h2>ABPS ॲप</h2>
@@ -329,7 +329,7 @@ input.locked{background:#e9ecef!important;color:#333;border-style:dashed}
  <button class="btn b3" id="sus" type="button" style="margin-top:6px">URL जतन करा</button>
  <div class="err" id="serr"></div>
 </details>
-<fieldset><legend>Excel फाइल (फक्त Admin)</legend>
+<fieldset><legend>Excel फाइल (फक्त Developer)</legend>
 <div class="g">
  <div><label for="xj">जिल्हा – ऐच्छिक</label><input id="xj" list="dj"></div>
  <div><label for="xt">तालुका – ऐच्छिक</label><input id="xt" list="dxt"></div>
@@ -538,7 +538,7 @@ $('cf').addEventListener('submit',async ev=>{
 });
 function logout(forced){ localStorage.removeItem('me'); ME=null; EDIT=null; resetScope(); GP=(ls('init')||{gp:[]}).gp||[]; showLogin(forced?'लॉगिन अवैध झाले – पुन्हा लॉगिन करा':''); }
 $('lo').onclick=()=>logout(false);
-function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('n5').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
+function setWho(){ $('wn').textContent=ME.name+(ME.dev?' (Developer)':ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('n5').style.display=ME.dev?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
   $('p3t').textContent=ME.role==='admin'?'सर्व नोंदी / दुरुस्ती':'माझ्या नोंदी / दुरुस्ती';
   const adm=ME.role==='admin';
   $('lql').textContent=adm?'शोधा (नाव, आधार, Family ID, मोबाईल, गाव…)':'शोधा (नाव, आधार, Family ID, मोबाईल)';
@@ -552,7 +552,7 @@ $('lf').addEventListener('submit',async ev=>{
   $('lb1').disabled=true; $('lerr').textContent='तपासत आहे…';
   try{
     const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',u,p})})).json();
-    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],jilha:x.jilha||'',taluka:x.taluka||'',gp:x.gp||''}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
+    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,dev:!!x.dev,users:x.users||[],jilha:x.jilha||'',taluka:x.taluka||'',gp:x.gp||''}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
     else $('lerr').textContent=x.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':'नाव किंवा PIN चुकीचा';
   }catch(e){ $('lerr').textContent='इंटरनेट/URL तपासा'; explainNet(e); }
   $('lb1').disabled=false;
@@ -858,7 +858,7 @@ function tab(n){
   document.body.dataset.tab=n;
   [1,2,3,4,5].forEach(i=>{ $('n'+i).classList.toggle('on',i===n); $('p'+i).classList.toggle('hide',i!==n); });
   $('tc').content=getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#1d6b3b';
-  if(n===5 && ME && ME.role==='admin') a5Load();
+  if(n===5 && ME && ME.dev) a5Load();
   if(n===4 && ME){ mobInit(); if(!wKey && $('mg').value.trim()) $('mg').dispatchEvent(new Event('input')); }
 }
 // ===== नमुना फाइलप्रमाणे Excel (Calibri 11, ठळक + मध्यवर्ती + बॉर्डर असलेले हेडर, ठरलेली रुंदी) =====
@@ -909,7 +909,7 @@ $('apf').addEventListener('submit',async ev=>{
     if(!r.ok){ E(r.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':(r.error==='auth'?'PIN चुकीचा':'अयशस्वी – नवीन Code.gs Deploy केली आहे का ते तपासा')); }
     else{
       const x=await post0({action:'login',u:r.u,p});
-      if(x.ok && x.role==='admin'){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],jilha:'',taluka:'',gp:''}; localStorage.removeItem('me'); $('app').value=''; $('apd').close(); startApp(); tab(5); }
+      if(x.ok && x.dev){ ME={u:x.u,p,name:x.name,role:x.role,dev:true,users:x.users||[],jilha:'',taluka:'',gp:''}; localStorage.removeItem('me'); $('app').value=''; $('apd').close(); startApp(); tab(5); }
       else E('लॉगिन अयशस्वी');
     }
   }catch(e){ E('इंटरनेट/URL तपासा'); }
@@ -1151,7 +1151,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-11-29-c';
+const SRV_VER='2026-11-30-a';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -1541,7 +1541,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) pingOnli
 // ===== सुरुवात =====
 ME=ls('me');
 if(ME){ startApp();
-  post({action:'login'}).then(x=>{ if(x.ok){ ME.name=x.name; ME.role=x.role; ME.users=x.users||[]; ME.jilha=x.jilha||''; ME.taluka=x.taluka||''; ME.gp=x.gp||''; ls('me',ME); setWho(); loadInit(); } }).catch(()=>{});
+  post({action:'login'}).then(x=>{ if(x.ok){ ME.name=x.name; ME.role=x.role; ME.dev=!!x.dev; ME.users=x.users||[]; ME.jilha=x.jilha||''; ME.taluka=x.taluka||''; ME.gp=x.gp||''; ls('me',ME); setWho(); loadInit(); } }).catch(()=>{});
 } else { showLogin(); placeSud(); if(!urlMissing()) loadInit(); if(urlMissing()){ $('lerr').textContent='सर्व्हर URL सेट नाही – ॲप देणाऱ्या Admin ला सांगा'; } }
 </script>
 </body>
