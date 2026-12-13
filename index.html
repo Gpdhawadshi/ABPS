@@ -352,7 +352,7 @@ const fill = (dl, items) => { dl.innerHTML=''; items.forEach(([v,l])=>{const o=d
 const ls = (k,v) => { try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } };
 
 let tt;
-function show(t,c){ const el=$('toast'); el.textContent=t; el.className=c; clearTimeout(tt); if(c==='ok') tt=setTimeout(()=>el.className='',6000); }
+function show(t,c,ms){ const el=$('toast'); el.textContent=t; el.className=c; clearTimeout(tt); if(c==='ok') tt=setTimeout(()=>el.className='',ms||6000); }
 $('toast').onclick=()=>$('toast').className='';
 
 // ===== सर्व्हरशी संवाद (प्रत्येक विनंतीत लॉगिन) =====
@@ -557,7 +557,9 @@ $('f').addEventListener('submit',async ev=>{
       }
       if(x.ok){
         if(PICK) PICK.done=true;
-        show('✔ जतन झाले: '+rec.name,'ok'); lastLine(rec); resetForm();
+        const sp=x.superseded||[];
+        show('✔ जतन झाले: '+rec.name+(sp.length?`\nℹ️ याच जॉबकार्डवर हेच नाव (अर्जदार क्र. ${sp.map(v=>v.applicant).join(', ')}) आधी नोंदवलेले होते. आता ही शेवटची नोंद ग्राह्य धरली जाईल; जुनी नोंद Excel/यादीत येणार नाही आणि Admin ती "दुबार नोंदी काढा" ने कायमची काढू शकतो.`:''),'ok',sp.length?15000:6000);
+        lastLine(rec,sp.length?' (जुनी नोंद अर्जदार '+sp.map(v=>v.applicant).join(', ')+' वगळली जाईल)':''); resetForm();
       } else if(x.status==='locked') show(LOCKED(x),'no');
       else show('✖ जतन झाले नाही: '+(x.error||'अज्ञात त्रुटी')+' – पुन्हा प्रयत्न करा','no');
     }
@@ -811,7 +813,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-12-12-a';
+const SRV_VER='2026-12-13-a';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -835,6 +837,8 @@ async function dl(kind){
     const nm=(v||g||t||j||'सर्व').replace(/[\\/:*?"<>|]/g,'_')+(kind==='a'?'_Aadhaar.xlsx':'_Account.xlsx');
     const dp=(r.dupes&&(kind==='a'?r.dupes.a:r.dupes.b))||0, da=(r.dupAll&&(kind==='a'?r.dupAll.a:r.dupAll.b))||0;
     let dnote=dp?` ${dp} दुबार ओळी वगळल्या (एका नोंदीची एकच ओळ).`:'';
+    const dn=(r.dupName&&(kind==='a'?r.dupName.a:r.dupName.b))||0;
+    if(dn) dnote+=` (त्यातील ${dn}: तेच नाव, वेगळा अर्जदार क्र. – शेवटचा बदल ग्राह्य).`;
     if(da) dnote+=` ⚠ शीटमध्येच ${da} दुबार ओळी आहेत – "🧹 दुबार नोंदी तपासा" ने कायमच्या काढा.`;
     XLSX.writeFile(wb,nm); $('xm').textContent=pre+`${n} नोंदी डाउनलोड झाल्या (शीटमध्ये एकूण ${total} अनोख्या नोंदी): ${nm}.`+dnote+warn;
   }catch(e){ if(e.message!=='auth') $('xm').textContent='डाउनलोड अयशस्वी – इंटरनेट/URL तपासा'; }
@@ -845,8 +849,9 @@ $('xdd').onclick=async()=>{
     const r=await post({action:'dedupe',dry:true});
     if(!r.ok){ box.textContent='फक्त Admin ला हे चालते (किंवा जुनी Code.gs चालू आहे – नवीन Deploy करा)'; return; }
     if(!r.dupA && !r.dupB){ box.textContent='✔ एकही दुबार नोंद नाही – सर्व नोंदी अनोख्या आहेत.'; return; }
-    const L=[`⚠ Aadhaar शीटमध्ये ${r.dupA} आणि Bank शीटमध्ये ${r.dupB} दुबार ओळी सापडल्या.`,'एकच ग्रामपंचायत + जॉबकार्ड + अर्जदार = एक नोंद. "Edited" (सुधारित) ओळ, नसेल तर सर्वात नवीन ओळ ठेवली जाते; बाकी "Edit History" मध्ये हलतात आणि आधी बॅकअप टॅब बनतो.','नमुने:'];
-    r.sample.forEach(x=>L.push(`• ${x.gp} / Family ${x.family} / अर्जदार ${x.applicant}: "${x.name}" काढली → "${x.keepName}" राहते`));
+    const L=[`⚠ Aadhaar शीटमध्ये ${r.dupA} आणि Bank शीटमध्ये ${r.dupB} दुबार ओळी सापडल्या (त्यापैकी "तेच नाव, वेगळा अर्जदार क्र.": Aadhaar ${r.nameA||0}, Bank ${r.nameB||0}).`,
+      'नियम: (१) एकच ग्रामपंचायत + जॉबकार्ड + अर्जदार क्र. = एक नोंद. (२) एकच ग्रामपंचायत + जॉबकार्ड + तेच पूर्ण नाव, पण अर्जदार क्र. वेगळे = एकच व्यक्ती. दोन्हीत शेवटचा बदल (सर्वात नंतरची नोंद/दुरुस्ती) ठेवली जाते; बाकी "Edit History" मध्ये हलतात आणि आधी बॅकअप टॅब बनतो.','नमुने:'];
+    r.sample.forEach(x=>L.push(`• ${x.gp} / Family ${x.family}: "${x.name}" अर्जदार ${x.applicant} काढली (${x.why==='name'?'तेच नाव, वेगळा अर्जदार क्र.':'तोच अर्जदार क्र.'}) → राहते: अर्जदार ${x.keepApplicant} "${x.keepName}"`));
     if(r.dupA>r.sample.length) L.push(`… आणखी ${r.dupA-r.sample.length}`);
     box.textContent=L.join('\n'); $('xdr').style.display='';
   }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
