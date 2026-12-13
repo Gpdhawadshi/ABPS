@@ -246,8 +246,9 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
  <div><label for="xt">तालुका – ऐच्छिक</label><input id="xt" list="dxt"></div>
  <div><label for="xg">ग्रामपंचायत (English) – ऐच्छिक</label><input id="xg" list="dxg" placeholder="रिकामी = सर्व"></div>
  <div><label for="xv">गाव</label><select id="xv"><option value="">सर्व गावे</option></select></div>
+ <div class="w"><label for="xgl">Excel मधील ग्रामपंचायतीचे नाव</label><select id="xgl"><option value="en">English</option><option value="mr">मराठी</option></select></div>
 </div>
-<p class="hint">Aadhaar व Account (Bank) अशा दोन वेगळ्या फाइल डाउनलोड होतात. <b>सर्व रिकामे ठेवल्यास शीटमधील सर्व नोंदी</b> मिळतात (कोणतीही गाळणी नाही). खाली दिसणारी संख्या शीटशी जुळवून पाहा.</p>
+<p class="hint">Aadhaar फाइल: Gram Panchayat, Village, Family Id, Applicant No, Aadhaar No, Name as per Aadhaar. Account फाइल: Gram Panchayat, Bank Type, Bank Name, IFSC, Family Id, Applicant No, Account No, Name English. <b>सर्व रिकामे ठेवल्यास शीटमधील सर्व नोंदी</b> मिळतात (कोणतीही गाळणी नाही). खाली दिसणारी संख्या शीटशी जुळवून पाहा.</p>
 <button class="btn" id="xa" type="button">Aadhaar फाइल डाउनलोड करा</button>
 <button class="btn b3" id="xb" type="button">Account (Bank) फाइल डाउनलोड करा</button>
 <div id="xm" class="hint"></div>
@@ -825,7 +826,7 @@ async function dl(kind){
   const j=$('xj').value.trim(), t=$('xt').value.trim(), g=$('xg').value.trim(), v=$('xv').value;
   $('xm').textContent='डेटा आणत आहे…';
   try{
-    const r=await post({action:'export',jilha:j,taluka:t,gp:g,village:v});
+    const r=await post({action:'export',jilha:j,taluka:t,gp:g,village:v,gpLang:$('xgl').value});
     if(!r.ok){ $('xm').textContent='फक्त Admin ला डाउनलोड करता येते'; return; }
     const rows=r[kind], total=kind==='a'?r.totalA:r.totalB, n=rows.length-1, pre=srvNote(r);
     let warn='';
