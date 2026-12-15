@@ -125,7 +125,7 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
 <body data-tab="1" class="guest">
 <header><img src="icon-192.png" alt="ABPS" onerror="this.style.display='none'">
  <div class="t"><h1>ABPS</h1><p>VB-G RAM G – मजूर आधार व बँक नोंदणी</p></div>
- <div id="who"><div id="wn"></div><button id="lo" type="button">बाहेर पडा</button></div>
+ <div id="who"><div id="wn"></div><button id="acb" type="button">माझे खाते</button> <button id="lo" type="button">बाहेर पडा</button></div>
 </header>
 <main>
 <section id="pl">
@@ -137,8 +137,9 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
   </div>
   <div class="row"><input type="checkbox" id="lr" checked><label for="lr" style="margin:0">या फोनवर लक्षात ठेवा</label></div>
   <div class="err" id="lerr"></div>
+  <button class="btn b3 hide" id="fgl" type="button" style="margin-top:6px">🔑 PIN विसरलात? – स्वतः नवीन PIN ठेवा</button>
   <button class="btn" id="lb1" type="submit" style="margin-top:8px">लॉगिन</button>
-  <p class="hint">तुम्ही केलेल्या नोंदी फक्त तुम्ही व Admin दुरुस्त करू शकता.</p>
+  <p class="hint">तुम्ही केलेल्या नोंदी फक्त तुम्ही व Admin दुरुस्त करू शकता. PIN विसरलात? तो तुम्ही स्वतः ठेवला असेल तर चुकीचा PIN टाकल्यावर "PIN विसरलात?" पर्याय दिसेल. Admin ने PIN दिला असेल तर तो फक्त Admin बदलू शकतात.</p>
   <button class="btn b3" id="showReg" type="button">पहिल्यांदा वापरताय? नवीन खाते बनवा</button>
  </fieldset>
  </form>
@@ -149,6 +150,21 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
  <button class="btn b3" id="sus" type="button" style="margin-top:6px">URL जतन करा</button>
  <div class="err" id="serr"></div>
 </details>
+<form id="ff" autocomplete="off" class="hide">
+ <fieldset><legend>PIN विसरलात? – नवीन PIN ठेवा</legend>
+  <div class="g">
+   <div class="w"><label for="fu">तुमचा Username</label><input id="fu" autocapitalize="none" autocomplete="username"></div>
+   <div class="w hide" id="fq1"><label id="fql" for="fa">रिकव्हरी प्रश्न</label><input id="fa" autocomplete="off"></div>
+   <div class="hide" id="fq2a"><label for="fp">नवीन PIN (४ ते ६ अंक)</label><input id="fp" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+   <div class="hide" id="fq2b"><label for="fp2">नवीन PIN पुन्हा</label><input id="fp2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+  </div>
+  <div class="err" id="ferr"></div>
+  <button class="btn" id="fnext" type="button" style="margin-top:8px">पुढे</button>
+  <button class="btn hide" id="fgo" type="submit" style="margin-top:8px">PIN बदला</button>
+  <button class="btn b3" id="fback" type="button">मागे – लॉगिन</button>
+  <p class="hint">हा पर्याय फक्त स्वतः PIN ठेवलेल्या (व रिकव्हरी प्रश्न सेट केलेल्या) खात्यांसाठी आहे. Admin ने PIN दिला असेल तर Admin ला सांगा.</p>
+ </fieldset>
+</form>
 <form id="rf" autocomplete="off" class="hide">
  <fieldset><legend>नवीन खाते बनवा</legend>
   <div class="g">
@@ -157,11 +173,13 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
    <div><label for="rc">नोंदणी कोड (Admin ने दिला असेल तर)</label><input id="rc" autocomplete="off"></div>
    <div><label for="rp">PIN (४ ते ६ अंक)</label><input id="rp" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
    <div><label for="rp2">PIN पुन्हा टाका</label><input id="rp2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+   <div class="w"><label for="rq">रिकव्हरी प्रश्न (PIN विसरल्यास स्वतः नवीन PIN ठेवण्यासाठी)</label><select id="rq"></select></div>
+   <div class="w"><label for="ra">या प्रश्नाचे उत्तर (लक्षात ठेवा)</label><input id="ra" autocomplete="off"></div>
   </div>
   <div class="err" id="rerr"></div>
   <button class="btn" id="rb1" type="submit" style="margin-top:8px">खाते बनवा व सुरू करा</button>
   <button class="btn b3" id="showLog" type="button">मागे – लॉगिन</button>
-  <p class="hint">हा Username व PIN लक्षात ठेवा – पुढच्या वेळी यानेच लॉगिन करायचे आहे. PIN विसरलात तर Admin ला सांगा.</p>
+  <p class="hint">हा Username व PIN लक्षात ठेवा – पुढच्या वेळी यानेच लॉगिन करायचे आहे. PIN विसरलात तर या रिकव्हरी उत्तराने स्वतः नवीन PIN ठेवता येईल.</p>
  </fieldset>
 </form>
 </section>
@@ -171,6 +189,11 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
  <div><b>ABPS ॲप फोनवर इन्स्टॉल करा</b><span id="instTxt">इन्स्टॉल केल्यावर ॲप Home screen वर आयकॉनसह उघडेल.</span></div>
  <button id="instBtn" type="button">इन्स्टॉल करा</button>
  <button class="x" id="instX" type="button" aria-label="बंद करा">✕</button>
+</div>
+<div id="acn" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--c4);color:var(--on);gap:10px;align-items:center">
+ <div style="flex:1;font-size:.9rem">🔐 PIN विसरल्यास स्वतः बदलता यावे म्हणून "माझे खाते" मध्ये स्वतःचा PIN व रिकव्हरी प्रश्न सेट करा.</div>
+ <button id="acnb" type="button" style="border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">आता करा</button>
+ <button id="acnx" type="button" aria-label="बंद करा" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer">✕</button>
 </div>
 <nav><button id="n1" class="on">नोंदणी</button><button id="n2">Excel</button><button id="n3">दुरुस्ती</button><button id="n4">मोबाईल</button></nav>
 
@@ -258,6 +281,11 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
 <button class="btn" id="xdr" type="button" style="margin-top:6px;background:var(--er);color:#fff;display:none">दुबार नोंदी काढा (आधी बॅकअप)</button>
 <pre id="xdt" class="hint" style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0"></pre>
 </fieldset>
+<fieldset id="usf"><legend>👥 वापरकर्ते व PIN – फक्त Admin</legend>
+<p class="hint">कर्मचाऱ्याला नवीन PIN द्यायचा असेल तर येथे द्या. Admin ने दिलेला PIN असेल तर त्या कर्मचाऱ्याला "PIN विसरलात?" पर्याय मिळत नाही; त्याने "माझे खाते" मध्ये स्वतःचा PIN ठेवला की तो पुन्हा मिळतो.</p>
+<button class="btn" id="ulb" type="button" style="background:var(--c4);color:var(--on)">वापरकर्त्यांची यादी दाखवा</button>
+<div id="ul" style="margin-top:8px"></div>
+</fieldset>
 <fieldset><legend>📊 झालेल्या कामाचे अहवाल (Excel) – फक्त Admin</legend>
 <div class="g">
  <div><label for="rfrom">पासून (दिनांक) – ऐच्छिक</label><input id="rfrom" type="date"></div>
@@ -327,6 +355,19 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
 </section>
 </main>
 
+<dialog id="adlg">
+ <h3>माझे खाते – स्वतःचा PIN व रिकव्हरी प्रश्न</h3>
+ <div class="hint" style="font-size:.9rem">नवीन PIN ठेवला की तो तुमचा स्वतःचा PIN मानला जातो आणि PIN विसरल्यास तुम्ही रिकव्हरी उत्तराने तो स्वतः बदलू शकता. (Admin ने दिलेला PIN फक्त Admin बदलू शकतात.)</div>
+ <div class="g" style="margin-top:8px">
+  <div><label for="ac1">नवीन PIN (४ ते ६ अंक, सध्याच्यापेक्षा वेगळा)</label><input id="ac1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+  <div><label for="ac2">नवीन PIN पुन्हा</label><input id="ac2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+  <div class="w"><label for="acq">रिकव्हरी प्रश्न</label><select id="acq"></select></div>
+  <div class="w"><label for="aca">या प्रश्नाचे उत्तर</label><input id="aca" autocomplete="off"></div>
+ </div>
+ <div class="err" id="aerr"></div>
+ <div class="dbtn" style="margin-top:8px"><button type="button" id="acx">रद्द</button><button type="button" id="acok" value="yes">जतन करा</button></div>
+</dialog>
+
 <dialog id="dlg">
  <h3>हा अर्जदार आधीच नोंदवलेला आहे</h3>
  <div id="dtxt" class="hint" style="font-size:.95rem"></div>
@@ -376,7 +417,7 @@ async function post(obj){
 }
 
 // ===== लॉगिन =====
-function showLogin(t){ document.body.classList.add('guest'); $('lerr').textContent=t||''; $('lf').classList.remove('hide'); $('rf').classList.add('hide'); }
+function showLogin(t){ document.body.classList.add('guest'); $('lerr').textContent=t||''; $('lf').classList.remove('hide'); $('rf').classList.add('hide'); $('ff').classList.add('hide'); $('fgl').classList.add('hide'); }
 $('showReg').onclick=()=>{ $('lf').classList.add('hide'); $('rf').classList.remove('hide'); $('rerr').textContent=''; };
 $('showLog').onclick=()=>showLogin();
 $('ru').addEventListener('input',()=>{ $('ru').value=$('ru').value.toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,20); });
@@ -385,17 +426,19 @@ $('rp2').addEventListener('input',()=>{ $('rp2').value=$('rp2').value.replace(/\
 const weakPin = p => /^(\d)\1+$/.test(p) || ['1234','12345','123456','4321','654321','2580'].includes(p);
 $('rf').addEventListener('submit',async ev=>{
   ev.preventDefault(); const E=t=>{ $('rerr').textContent=t; };
-  const name=$('rn').value.trim(), u=$('ru').value.trim(), p=$('rp').value, p2=$('rp2').value, code=$('rc').value.trim();
+  const name=$('rn').value.trim(), u=$('ru').value.trim(), p=$('rp').value, p2=$('rp2').value, code=$('rc').value.trim(), rq=$('rq').value, ra=$('ra').value.trim();
   if(name.length<3) return E('पूर्ण नाव लिहा');
   if(!/^[a-z0-9._]{3,20}$/.test(u)) return E('Username ३ ते २० अक्षरांचे असावे (a-z, 0-9, ., _)');
   if(!/^\d{4,6}$/.test(p)) return E('PIN ४ ते ६ अंकी असावा');
   if(weakPin(p)) return E('हा PIN सोपा आहे (उदा. 1234, 1111) – दुसरा PIN निवडा');
   if(p!==p2) return E('दोन्ही PIN सारखे नाहीत');
+  if(!rq) return E('रिकव्हरी प्रश्न निवडा');
+  if(ra.replace(/\s/g,'').length<2) return E('रिकव्हरी प्रश्नाचे उत्तर लिहा (किमान २ अक्षरे)');
   $('rb1').disabled=true; E('खाते बनवत आहे…');
   try{
-    const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',u,p,name,code})})).json();
-    if(x.ok){ ME={u:x.u,p,name:x.name,role:'user',users:[]}; ls('me',ME); ['rn','ru','rp','rp2','rc'].forEach(k=>$(k).value=''); E(''); startApp(); show('✔ खाते तयार झाले – Username: '+x.u+' (लक्षात ठेवा)','ok'); }
-    else E({exists:'हे Username आधीच घेतले आहे – दुसरे निवडा',code:'नोंदणी कोड चुकीचा आहे',weak:'हा PIN चालणार नाही – दुसरा निवडा',badid:'Username चुकीचे आहे',badname:'नाव ३ ते ४० अक्षरांचे असावे',limit:'खूप नोंदणी प्रयत्न झाले – नंतर प्रयत्न करा'}[x.error]||('त्रुटी: '+(x.error||'')));
+    const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',u,p,name,code,rq,ra})})).json();
+    if(x.ok){ ME={u:x.u,p,name:x.name,role:'user',users:[],src:'self',rec:true}; ls('me',ME); ['rn','ru','rp','rp2','rc','ra'].forEach(k=>$(k).value=''); E(''); startApp(); show('✔ खाते तयार झाले – Username: '+x.u+' (लक्षात ठेवा)','ok'); }
+    else E({exists:'हे Username आधीच घेतले आहे – दुसरे निवडा',code:'नोंदणी कोड चुकीचा आहे',weak:'हा PIN चालणार नाही – दुसरा निवडा',badid:'Username चुकीचे आहे',badname:'नाव ३ ते ४० अक्षरांचे असावे',badrq:'रिकव्हरी प्रश्न निवडा',badans:'रिकव्हरी उत्तर किमान २ अक्षरांचे हवे',limit:'खूप नोंदणी प्रयत्न झाले – नंतर प्रयत्न करा'}[x.error]||('त्रुटी: '+(x.error||'')));
   }catch(e){ E('इंटरनेट/URL तपासा'); explainNet(e); }
   $('rb1').disabled=false;
 });
@@ -403,18 +446,103 @@ function logout(forced){ localStorage.removeItem('me'); ME=null; EDIT=null; show
 $('lo').onclick=()=>logout(false);
 function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
   $('p3t').textContent=ME.role==='admin'?'सर्व नोंदी / दुरुस्ती':'माझ्या नोंदी / दुरुस्ती'; }
-function startApp(){ document.body.classList.remove('guest'); setWho(); tab(1); loadInit().then(flush); qInfo(); instUI(); }
+function startApp(){ document.body.classList.remove('guest'); setWho(); acnUI(); tab(1); loadInit().then(flush); qInfo(); instUI(); }
 $('lf').addEventListener('submit',async ev=>{
   ev.preventDefault(); const u=$('lu').value.trim(), p=$('lp').value.trim();
   if(!u||!p){ $('lerr').textContent='नाव व PIN भरा'; return; }
   $('lb1').disabled=true; $('lerr').textContent='तपासत आहे…';
   try{
     const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',u,p})})).json();
-    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[]}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
-    else $('lerr').textContent=x.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':'नाव किंवा PIN चुकीचा';
+    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],src:x.src,rec:x.rec}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
+    else{ $('fgl').classList.toggle('hide',!x.reset); $('lerr').textContent=x.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':(x.reset?'PIN चुकीचा आहे. विसरला असल्यास खाली "PIN विसरलात?" दाबा':'नाव किंवा PIN चुकीचा. PIN विसरला असेल तर Admin ला सांगा'); }
   }catch(e){ $('lerr').textContent='इंटरनेट/URL तपासा'; explainNet(e); }
   $('lb1').disabled=false;
 });
+
+
+// ===== PIN विसरलात / माझे खाते / Admin कडून PIN =====
+const RQ=['आईचे नाव','जन्मगावाचे नाव','पहिल्या शाळेचे नाव','सर्वात जवळच्या मित्राचे नाव','आवडत्या ठिकाणाचे नाव'];
+['rq','acq'].forEach(id=>{ const sel=$(id); sel.innerHTML=''; const o0=document.createElement('option'); o0.value=''; o0.textContent='प्रश्न निवडा'; sel.appendChild(o0);
+  RQ.forEach(q=>{ const o=document.createElement('option'); o.value=q; o.textContent=q; sel.appendChild(o); }); });
+const PERR={admin:'या खात्याचा PIN Admin ने दिला आहे – तो फक्त Admin बदलू शकतात. Admin ला सांगा.',norecovery:'या खात्यासाठी रिकव्हरी प्रश्न सेट नाही – Admin ला सांगा.',notfound:'हे Username सापडले नाही',
+  wrong:'उत्तर चुकीचे आहे',locked:'खूप चुकीचे प्रयत्न – १५ मिनिटांनी पुन्हा करा',weak:'हा PIN चालणार नाही (सोपा) – दुसरा निवडा',badpin:'PIN ४ ते ६ अंकी असावा',
+  same:'नवा PIN सध्याच्यापेक्षा वेगळा हवा',badrq:'रिकव्हरी प्रश्न निवडा',badans:'उत्तर किमान २ अक्षरांचे हवे',forbidden:'फक्त Admin ला परवानगी आहे'};
+const pinIn=id=>$(id).addEventListener('input',()=>{ $(id).value=$(id).value.replace(/\D/g,'').slice(0,6); });
+['fp','fp2','ac1','ac2'].forEach(pinIn);
+function forgotReset(){ ['fq1','fq2a','fq2b','fgo'].forEach(i=>$(i).classList.add('hide')); $('fnext').classList.remove('hide'); $('fu').readOnly=false; ['fa','fp','fp2'].forEach(i=>$(i).value=''); $('ferr').textContent=''; }
+$('fgl').onclick=()=>{ forgotReset(); $('fu').value=$('lu').value.trim().toLowerCase(); $('lf').classList.add('hide'); $('rf').classList.add('hide'); $('ff').classList.remove('hide'); };
+$('fback').onclick=()=>showLogin();
+const rawPost=async o=>(await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})).json();
+$('fnext').onclick=async()=>{
+  const u=$('fu').value.trim().toLowerCase(); if(!u){ $('ferr').textContent='Username लिहा'; return; }
+  $('ferr').textContent='तपासत आहे…';
+  try{
+    const x=await rawPost({action:'resetinfo',u});
+    if(!x.ok){ $('ferr').textContent=PERR[x.error]||('त्रुटी: '+(x.error||'')); return; }
+    $('fql').textContent='रिकव्हरी प्रश्न: '+x.q; ['fq1','fq2a','fq2b','fgo'].forEach(i=>$(i).classList.remove('hide')); $('fnext').classList.add('hide'); $('fu').readOnly=true; $('ferr').textContent='';
+  }catch(e){ $('ferr').textContent='इंटरनेट/URL तपासा'; explainNet(e); }
+};
+$('ff').addEventListener('submit',async ev=>{
+  ev.preventDefault(); const u=$('fu').value.trim().toLowerCase(), ra=$('fa').value.trim(), np=$('fp').value, np2=$('fp2').value, E=t=>{ $('ferr').textContent=t; };
+  if(ra.replace(/\s/g,'').length<2) return E('रिकव्हरी प्रश्नाचे उत्तर लिहा');
+  if(!/^\d{4,6}$/.test(np)) return E('नवीन PIN ४ ते ६ अंकी असावा');
+  if(weakPin(np)) return E('हा PIN सोपा आहे (उदा. 1234, 1111) – दुसरा निवडा');
+  if(np!==np2) return E('दोन्ही PIN सारखे नाहीत');
+  $('fgo').disabled=true; E('बदलत आहे…');
+  try{
+    const x=await rawPost({action:'resetpin',u,ra,np});
+    if(x.ok){ showLogin('✔ PIN बदलला – आता नवीन PIN ने लॉगिन करा'); $('lu').value=u; $('lp').value=''; $('lp').focus(); }
+    else E(PERR[x.error]||('त्रुटी: '+(x.error||'')));
+  }catch(e){ E('इंटरनेट/URL तपासा'); explainNet(e); }
+  $('fgo').disabled=false;
+});
+// माझे खाते
+function acnUI(){ const need=ME && ME.role!=='admin' && (ME.src!=='self'||!ME.rec) && !sessionStorage.getItem('acnX'); $('acn').style.display=need?'flex':'none'; }
+$('acnx').onclick=()=>{ sessionStorage.setItem('acnX','1'); acnUI(); };
+$('acb').onclick=()=>{ ['ac1','ac2','aca'].forEach(i=>$(i).value=''); $('acq').value=''; $('aerr').textContent=''; $('adlg').showModal(); };
+$('acnb').onclick=()=>$('acb').onclick();
+$('acx').onclick=()=>$('adlg').close();
+$('acok').onclick=async()=>{
+  const np=$('ac1').value, np2=$('ac2').value, rq=$('acq').value, ra=$('aca').value.trim(), E=t=>{ $('aerr').textContent=t; };
+  if(!/^\d{4,6}$/.test(np)) return E('नवीन PIN ४ ते ६ अंकी असावा');
+  if(weakPin(np)) return E('हा PIN सोपा आहे (उदा. 1234, 1111) – दुसरा निवडा');
+  if(np!==np2) return E('दोन्ही PIN सारखे नाहीत');
+  if(!rq) return E('रिकव्हरी प्रश्न निवडा');
+  if(ra.replace(/\s/g,'').length<2) return E('रिकव्हरी उत्तर लिहा (किमान २ अक्षरे)');
+  E('जतन होत आहे…'); $('acok').disabled=true;
+  try{
+    const x=await post({action:'account',np,rq,ra});
+    if(x.ok){ ME.p=np; ME.src='self'; ME.rec=true; if(localStorage.getItem('me')) ls('me',ME); $('adlg').close(); acnUI(); show('✔ नवा PIN व रिकव्हरी प्रश्न जतन झाला – नवा PIN लक्षात ठेवा','ok',9000); }
+    else E(PERR[x.error]||('त्रुटी: '+(x.error||'')));
+  }catch(e){ if(e.message!=='auth') E('इंटरनेट/URL तपासा'); }
+  $('acok').disabled=false;
+};
+// Admin: कर्मचाऱ्यांची यादी व नवीन PIN देणे
+async function loadUsers(){
+  const box=$('ul'); box.textContent='आणत आहे…';
+  try{
+    const x=await post({action:'users'});
+    if(!x.ok){ box.textContent='फक्त Admin ला हे दिसते (किंवा जुनी Code.gs चालू आहे – नवीन Deploy करा)'; return; }
+    box.innerHTML='';
+    x.users.forEach(u=>{
+      const c=document.createElement('div'); c.className='card';
+      const b=document.createElement('b'); b.textContent=u.name+' ('+u.u+')'; c.appendChild(b);
+      const sm=document.createElement('small'); sm.textContent=`${u.role==='admin'?'Admin':'कर्मचारी'} • PIN: ${u.src==='self'?'स्वतःचा (विसरल्यास स्वतः बदलू शकतो)':'Admin ने दिलेला'} • रिकव्हरी प्रश्न: ${u.rec?'✔ सेट':'✖ नाही'}`; c.appendChild(sm);
+      const bt=document.createElement('button'); bt.type='button'; bt.className='btn sm'; bt.textContent='नवीन PIN द्या';
+      bt.onclick=async()=>{
+        const np=prompt(`${u.name} साठी नवीन PIN (४ ते ६ अंक):`); if(np===null) return;
+        if(!/^\d{4,6}$/.test(np.trim())||weakPin(np.trim())){ show('✖ PIN ४ ते ६ अंकी व सोपा नसलेला हवा','no'); return; }
+        try{
+          const r=await post({action:'adminsetpin',user:u.u,np:np.trim()});
+          if(r.ok){ if(u.u.toLowerCase()===ME.u.toLowerCase()){ ME.p=np.trim(); if(localStorage.getItem('me')) ls('me',ME); }
+            show(`✔ ${u.name} चा नवीन PIN ठेवला – तो त्यांना सांगा. हा "Admin ने दिलेला" PIN आहे; त्यांनी "माझे खाते" मध्ये स्वतःचा PIN ठेवला की "PIN विसरलात?" पर्याय पुन्हा मिळेल.`,'ok',12000); loadUsers(); }
+          else show('✖ '+(PERR[r.error]||r.error||'PIN बदलला नाही'),'no');
+        }catch(e){}
+      };
+      c.appendChild(bt); box.appendChild(c); });
+  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
+}
+$('ulb').onclick=loadUsers;
 
 async function loadInit(){
   try{ const r = await (await fetch(SCRIPT_URL)).json(); if(!Array.isArray(r.gp)) throw new Error('bad'); GP=r.gp; BK=r.banks||[]; ls('init',r); }
@@ -814,7 +942,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-12-13-a';
+const SRV_VER='2026-12-14-a';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -1109,7 +1237,7 @@ $('sus').onclick=()=>{
 // ===== सुरुवात =====
 ME=ls('me');
 if(ME){ startApp();
-  post({action:'login'}).then(x=>{ if(x.ok){ ME.name=x.name; ME.role=x.role; ME.users=x.users||[]; ls('me',ME); setWho(); } }).catch(()=>{});
+  post({action:'login'}).then(x=>{ if(x.ok){ ME.name=x.name; ME.role=x.role; ME.users=x.users||[]; ME.src=x.src; ME.rec=x.rec; ls('me',ME); setWho(); acnUI(); } }).catch(()=>{});
 } else { showLogin(); if(urlMissing()){ $('lerr').textContent='सर्व्हर URL सेट नाही – खाली "⚙ सर्व्हर URL" उघडून टाका'; $('sud').open=true; } }
 </script>
 </body>
