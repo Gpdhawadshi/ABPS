@@ -139,21 +139,15 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
   <div class="err" id="lerr"></div>
   <button class="btn b3 hide" id="fgl" type="button" style="margin-top:6px">🔑 PIN विसरलात? – स्वतः नवीन PIN ठेवा</button>
   <button class="btn" id="lb1" type="submit" style="margin-top:8px">लॉगिन</button>
-  <p class="hint">तुम्ही केलेल्या नोंदी फक्त तुम्ही व Admin दुरुस्त करू शकता. PIN विसरलात? तो तुम्ही स्वतः ठेवला असेल तर चुकीचा PIN टाकल्यावर "PIN विसरलात?" पर्याय दिसेल. Admin ने PIN दिला असेल तर तो फक्त Admin बदलू शकतात.</p>
+  <p class="hint">तुम्ही केलेल्या नोंदी फक्त तुम्ही व Admin दुरुस्त करू शकता. PIN विसरलात? तो तुम्ही स्वतः ठेवला असेल तर चुकीचा PIN टाकल्यावर "PIN विसरलात?" पर्याय दिसेल (नोंदणी केलेला मोबाईल नंबर + रिकव्हरी उत्तर लागेल). Admin ने PIN दिला असेल तर तो फक्त Admin बदलू शकतात.</p>
   <button class="btn b3" id="showReg" type="button">पहिल्यांदा वापरताय? नवीन खाते बनवा</button>
  </fieldset>
  </form>
-<details id="sud" style="margin:0 0 12px">
- <summary style="cursor:pointer;font-weight:700">⚙ सर्व्हर URL (Apps Script Web App)</summary>
- <div class="hint" style="margin:6px 0">Apps Script → Deploy → Manage deployments मधील "Web app URL" (https://script.google.com/macros/s/…/exec) येथे टाका. एकदा टाकली की ती या फोनमध्ये साठवली जाते.</div>
- <input id="su" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="none">
- <button class="btn b3" id="sus" type="button" style="margin-top:6px">URL जतन करा</button>
- <div class="err" id="serr"></div>
-</details>
 <form id="ff" autocomplete="off" class="hide">
  <fieldset><legend>PIN विसरलात? – नवीन PIN ठेवा</legend>
   <div class="g">
    <div class="w"><label for="fu">तुमचा Username</label><input id="fu" autocapitalize="none" autocomplete="username"></div>
+   <div class="w hide" id="fq0"><label for="fmb">तुमचा नोंदणी केलेला मोबाईल नंबर</label><input id="fmb" type="tel" inputmode="numeric" maxlength="10" autocomplete="off"></div>
    <div class="w hide" id="fq1"><label id="fql" for="fa">रिकव्हरी प्रश्न</label><input id="fa" autocomplete="off"></div>
    <div class="hide" id="fq2a"><label for="fp">नवीन PIN (४ ते ६ अंक)</label><input id="fp" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
    <div class="hide" id="fq2b"><label for="fp2">नवीन PIN पुन्हा</label><input id="fp2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
@@ -162,7 +156,7 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
   <button class="btn" id="fnext" type="button" style="margin-top:8px">पुढे</button>
   <button class="btn hide" id="fgo" type="submit" style="margin-top:8px">PIN बदला</button>
   <button class="btn b3" id="fback" type="button">मागे – लॉगिन</button>
-  <p class="hint">हा पर्याय फक्त स्वतः PIN ठेवलेल्या (व रिकव्हरी प्रश्न सेट केलेल्या) खात्यांसाठी आहे. Admin ने PIN दिला असेल तर Admin ला सांगा.</p>
+  <p class="hint">हा पर्याय फक्त स्वतः PIN ठेवलेल्या (व रिकव्हरी प्रश्न सेट केलेल्या) खात्यांसाठी आहे – नोंदणी केलेला मोबाईल नंबर व रिकव्हरी उत्तर दोन्ही बरोबर हवे. यातले काही जमत नसेल तर Admin ला सांगा (Admin तुम्हाला नवीन PIN देऊ शकतात).</p>
  </fieldset>
 </form>
 <form id="rf" autocomplete="off" class="hide">
@@ -170,16 +164,21 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
   <div class="g">
    <div class="w"><label for="rn">तुमचे पूर्ण नाव</label><input id="rn"></div>
    <div><label for="ru">तुमचा Username (a-z, 0-9, ., _ ; ३-२० अक्षरे)</label><input id="ru" autocapitalize="none" autocomplete="off"></div>
-   <div><label for="rc">नोंदणी कोड (Admin ने दिला असेल तर)</label><input id="rc" autocomplete="off"></div>
    <div><label for="rp">PIN (४ ते ६ अंक)</label><input id="rp" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
    <div><label for="rp2">PIN पुन्हा टाका</label><input id="rp2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+   <div class="w"><label for="regmob">तुमचा मोबाईल नंबर (१० अंक) – PIN विसरल्यास ओळख पटवण्यासाठी</label><input id="regmob" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 अंकी"></div>
+   <div class="w" style="font-weight:700;margin-top:4px">तुमचे गाव निवडा <span class="hint" style="font-weight:400">(लॉगिननंतर फक्त याच गावाची माहिती दिसेल व भरता येईल)</span></div>
+   <div><label for="regj">जिल्हा</label><select id="regj"></select></div>
+   <div><label for="regt">तालुका</label><select id="regt"></select></div>
+   <div class="w"><label for="regg">ग्रामपंचायत</label><select id="regg"></select></div>
+   <div class="w"><label for="regv">गाव</label><select id="regv"></select></div>
    <div class="w"><label for="rq">रिकव्हरी प्रश्न (PIN विसरल्यास स्वतः नवीन PIN ठेवण्यासाठी)</label><select id="rq"></select></div>
    <div class="w"><label for="ra">या प्रश्नाचे उत्तर (लक्षात ठेवा)</label><input id="ra" autocomplete="off"></div>
   </div>
   <div class="err" id="rerr"></div>
   <button class="btn" id="rb1" type="submit" style="margin-top:8px">खाते बनवा व सुरू करा</button>
   <button class="btn b3" id="showLog" type="button">मागे – लॉगिन</button>
-  <p class="hint">हा Username व PIN लक्षात ठेवा – पुढच्या वेळी यानेच लॉगिन करायचे आहे. PIN विसरलात तर या रिकव्हरी उत्तराने स्वतः नवीन PIN ठेवता येईल.</p>
+  <p class="hint">हा Username व PIN लक्षात ठेवा – पुढच्या वेळी यानेच लॉगिन करायचे आहे. PIN विसरलात तर मोबाईल नंबर + या रिकव्हरी उत्तराने स्वतः नवीन PIN ठेवता येईल. गाव एकदा निवडल्यावर ते फक्त Admin बदलू शकतात.</p>
  </fieldset>
 </form>
 </section>
@@ -190,7 +189,7 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
  <button id="instBtn" type="button">इन्स्टॉल करा</button>
  <button class="x" id="instX" type="button" aria-label="बंद करा">✕</button>
 </div>
-<div id="acn" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--c4);color:var(--on);gap:10px;align-items:center">
+<div id="acbn" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--c4);color:var(--on);gap:10px;align-items:center">
  <div style="flex:1;font-size:.9rem">🔐 PIN विसरल्यास स्वतः बदलता यावे म्हणून "माझे खाते" मध्ये स्वतःचा PIN व रिकव्हरी प्रश्न सेट करा.</div>
  <button id="acnb" type="button" style="border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">आता करा</button>
  <button id="acnx" type="button" aria-label="बंद करा" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer">✕</button>
@@ -211,8 +210,8 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
 </fieldset>
 
 <fieldset id="pkf"><legend>मजूर यादीतून निवडा (ऐच्छिक – वेळ वाचतो)</legend>
-<label for="rq">नाव (मराठी / English) किंवा जॉबकार्डमधील / नंतरचा क्रमांक</label>
-<input id="rq" type="search" autocomplete="off" placeholder="आधी वर ग्रामपंचायत निवडा, मग टाइप करा">
+<label for="rqs">नाव (मराठी / English) किंवा जॉबकार्डमधील / नंतरचा क्रमांक</label>
+<input id="rqs" type="search" autocomplete="off" placeholder="आधी वर ग्रामपंचायत निवडा, मग टाइप करा">
 <div class="hint" id="rh"></div>
 <div id="rr" style="margin-top:8px"></div>
 </fieldset>
@@ -368,6 +367,22 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
  <div class="dbtn" style="margin-top:8px"><button type="button" id="acx">रद्द</button><button type="button" id="acok" value="yes">जतन करा</button></div>
 </dialog>
 
+<dialog id="pdlg">
+ <h3>तुमची माहिती पूर्ण करा</h3>
+ <div class="hint" style="font-size:.9rem">PIN विसरल्यास ओळख पटवण्यासाठी मोबाईल नंबर, आणि तुम्ही ज्या गावाचे काम करता ते गाव निवडा. लॉगिननंतर तुम्हाला फक्त याच गावाची माहिती दिसेल व भरता येईल. गाव एकदा निवडल्यावर फक्त Admin बदलू शकतात.</div>
+ <div class="g" style="margin-top:8px">
+  <div class="w" id="pmw"><label for="prfmob">तुमचा मोबाईल नंबर (१० अंक)</label><input id="prfmob" type="tel" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+  <div class="g w" id="ppl" style="padding:0">
+   <div><label for="prfj">जिल्हा</label><select id="prfj"></select></div>
+   <div><label for="prft">तालुका</label><select id="prft"></select></div>
+   <div class="w"><label for="prfg">ग्रामपंचायत</label><select id="prfg"></select></div>
+   <div class="w"><label for="prfv">गाव</label><select id="prfv"></select></div>
+  </div>
+ </div>
+ <div class="err" id="perr"></div>
+ <div class="dbtn" style="margin-top:8px"><button type="button" id="pox">बाहेर पडा</button><button type="button" id="pok" value="yes">जतन करा</button></div>
+</dialog>
+
 <dialog id="dlg">
  <h3>हा अर्जदार आधीच नोंदवलेला आहे</h3>
  <div id="dtxt" class="hint" style="font-size:.95rem"></div>
@@ -382,11 +397,9 @@ body.guest nav,body.guest #p1,body.guest #p2,body.guest #p3,body.guest #p4,body.
 
 <script>
 // ===== येथे Apps Script Web App ची URL टाका =====
-let SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIhK2Df25uc_OkOFXGwQrz4M7HjJq4Z5w-qpYlgwGubgePJNleDQYcPqHcRMarlBfj7g/exec';
-// फाइलमध्ये URL न टाकता लॉगिन पानावरील "⚙ सर्व्हर URL" मध्ये एकदा टाकली तर ती फोनमध्ये साठवली जाते – पुढच्या प्रत्येक नवीन index.html मध्ये पुन्हा टाकावी लागत नाही
-try{ const su=localStorage.getItem('scriptUrl'); if(su) SCRIPT_URL=su; }catch(e){}
-const urlMissing = () => !SCRIPT_URL || SCRIPT_URL.indexOf('PASTE')===0;
-// ===============================================
+// ॲपचा सर्व्हर (Apps Script Web App). हा वापरकर्त्यांना कुठेही दाखवला जात नाही व बदलता येत नाही.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIhK2Df25uc_OkOFXGwQrz4M7HjJq4Z5w-qpYlgwGubgePJNleDQYcPqHcRMarlBfj7g/exec';
+try{ localStorage.removeItem('scriptUrl'); }catch(e){}   // पूर्वी कोणी चुकीची URL साठवली असेल तर ती पुसतो
 const $ = id => document.getElementById(id);
 let GP = [], BK = [], saved = 0, ME = null, EDIT = null, PICK = null, RW = [];
 const uniq = a => [...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'mr'));
@@ -398,12 +411,11 @@ function show(t,c,ms){ const el=$('toast'); el.textContent=t; el.className=c; cl
 $('toast').onclick=()=>$('toast').className='';
 
 // ===== सर्व्हरशी संवाद (प्रत्येक विनंतीत लॉगिन) =====
-// "इंटरनेट/URL तपासा" चे खरे कारण एका स्पष्ट संदेशात दाखवतो
+// "इंटरनेट तपासा" चे खरे कारण एका स्पष्ट संदेशात दाखवतो
 function explainNet(e){
   let t;
-  if(urlMissing()) t='सर्व्हर URL सेट नाही – लॉगिन पानावरील "⚙ सर्व्हर URL" मध्ये Apps Script Web App ची URL टाका';
-  else if(e && e.name==='SyntaxError') t='सर्व्हरकडून चुकीचे उत्तर आले – (१) URL चुकीची/जुनी असू शकते, (२) Apps Script Deploy मध्ये "Who has access" = Anyone असावे, (३) नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version केले का ते पाहा';
-  else t='सर्व्हरशी संपर्क होत नाही – फोनचे इंटरनेट तपासा आणि URL बरोबर आहे का ते पाहा';
+  if(e && e.name==='SyntaxError') t='सर्व्हरकडून चुकीचे उत्तर आले – थोड्या वेळाने पुन्हा प्रयत्न करा. तरी चालत नसेल तर Admin ला सांगा (Apps Script Deploy: "Who has access" = Anyone व नवीन Version तपासावे लागेल)';
+  else t='सर्व्हरशी संपर्क होत नाही – फोनचे इंटरनेट तपासा आणि पुन्हा प्रयत्न करा';
   show('✖ '+t,'no');
 }
 async function post(obj){
@@ -423,39 +435,42 @@ $('showLog').onclick=()=>showLogin();
 $('ru').addEventListener('input',()=>{ $('ru').value=$('ru').value.toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,20); });
 $('rp').addEventListener('input',()=>{ $('rp').value=$('rp').value.replace(/\D/g,'').slice(0,6); });
 $('rp2').addEventListener('input',()=>{ $('rp2').value=$('rp2').value.replace(/\D/g,'').slice(0,6); });
+$('regmob').addEventListener('input',()=>{ $('regmob').value=$('regmob').value.replace(/\D/g,'').slice(0,10); });
 const weakPin = p => /^(\d)\1+$/.test(p) || ['1234','12345','123456','4321','654321','2580'].includes(p);
 $('rf').addEventListener('submit',async ev=>{
   ev.preventDefault(); const E=t=>{ $('rerr').textContent=t; };
-  const name=$('rn').value.trim(), u=$('ru').value.trim(), p=$('rp').value, p2=$('rp2').value, code=$('rc').value.trim(), rq=$('rq').value, ra=$('ra').value.trim();
+  const name=$('rn').value.trim(), u=$('ru').value.trim(), p=$('rp').value, p2=$('rp2').value, mob=$('regmob').value.trim(), L=LR.get(), rq=$('rq').value, ra=$('ra').value.trim();
   if(name.length<3) return E('पूर्ण नाव लिहा');
   if(!/^[a-z0-9._]{3,20}$/.test(u)) return E('Username ३ ते २० अक्षरांचे असावे (a-z, 0-9, ., _)');
   if(!/^\d{4,6}$/.test(p)) return E('PIN ४ ते ६ अंकी असावा');
   if(weakPin(p)) return E('हा PIN सोपा आहे (उदा. 1234, 1111) – दुसरा PIN निवडा');
   if(p!==p2) return E('दोन्ही PIN सारखे नाहीत');
+  if(!/^[6-9]\d{9}$/.test(mob)) return E('मोबाईल नंबर १० अंकी असावा (६ ते ९ ने सुरू होणारा)');
+  if(!L.j||!L.t||!L.g||!L.v) return E(GP.length?'जिल्हा, तालुका, ग्रामपंचायत व गाव – चारही निवडा':'गावांची यादी आली नाही – इंटरनेट तपासून पान पुन्हा उघडा');
   if(!rq) return E('रिकव्हरी प्रश्न निवडा');
   if(ra.replace(/\s/g,'').length<2) return E('रिकव्हरी प्रश्नाचे उत्तर लिहा (किमान २ अक्षरे)');
   $('rb1').disabled=true; E('खाते बनवत आहे…');
   try{
-    const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',u,p,name,code,rq,ra})})).json();
-    if(x.ok){ ME={u:x.u,p,name:x.name,role:'user',users:[],src:'self',rec:true}; ls('me',ME); ['rn','ru','rp','rp2','rc','ra'].forEach(k=>$(k).value=''); E(''); startApp(); show('✔ खाते तयार झाले – Username: '+x.u+' (लक्षात ठेवा)','ok'); }
-    else E({exists:'हे Username आधीच घेतले आहे – दुसरे निवडा',code:'नोंदणी कोड चुकीचा आहे',weak:'हा PIN चालणार नाही – दुसरा निवडा',badid:'Username चुकीचे आहे',badname:'नाव ३ ते ४० अक्षरांचे असावे',badrq:'रिकव्हरी प्रश्न निवडा',badans:'रिकव्हरी उत्तर किमान २ अक्षरांचे हवे',limit:'खूप नोंदणी प्रयत्न झाले – नंतर प्रयत्न करा'}[x.error]||('त्रुटी: '+(x.error||'')));
-  }catch(e){ E('इंटरनेट/URL तपासा'); explainNet(e); }
+    const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',u,p,name,mob,j:L.j,t:L.t,g:L.g,v:L.v,rq,ra})})).json();
+    if(x.ok){ ME={u:x.u,p,name:x.name,role:'user',users:[],src:'self',rec:true,mob:x.mob,loc:x.loc}; ls('me',ME); ['rn','ru','rp','rp2','regmob','ra'].forEach(k=>$(k).value=''); LR.fill(); E(''); startApp(); show('✔ खाते तयार झाले – Username: '+x.u+' (लक्षात ठेवा)','ok'); }
+    else E({exists:'हे Username आधीच घेतले आहे – दुसरे निवडा',badmob:'मोबाईल नंबर चुकीचा आहे',badloc:'गाव निवडा – यादीतील जिल्हा/तालुका/ग्रामपंचायत/गाव निवडा',weak:'हा PIN चालणार नाही – दुसरा निवडा',badid:'Username चुकीचे आहे',badname:'नाव ३ ते ४० अक्षरांचे असावे',badrq:'रिकव्हरी प्रश्न निवडा',badans:'रिकव्हरी उत्तर किमान २ अक्षरांचे हवे',limit:'खूप नोंदणी प्रयत्न झाले – नंतर प्रयत्न करा'}[x.error]||('त्रुटी: '+(x.error||'')));
+  }catch(e){ E('इंटरनेट तपासा'); explainNet(e); }
   $('rb1').disabled=false;
 });
-function logout(forced){ localStorage.removeItem('me'); ME=null; EDIT=null; showLogin(forced?'लॉगिन अवैध झाले – पुन्हा लॉगिन करा':''); }
+function logout(forced){ localStorage.removeItem('me'); ME=null; EDIT=null; clearData(); if($('pdlg').open) $('pdlg').close(); showLogin(forced?'लॉगिन अवैध झाले – पुन्हा लॉगिन करा':''); }
 $('lo').onclick=()=>logout(false);
-function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':''); $('n2').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
+function setWho(){ $('wn').textContent=ME.name+(ME.role==='admin'?' (Admin)':(ME.loc&&ME.loc.v?' • '+ME.loc.v:'')); $('n2').style.display=ME.role==='admin'?'':'none'; $('lbw').style.display=ME.role==='admin'?'':'none';
   $('p3t').textContent=ME.role==='admin'?'सर्व नोंदी / दुरुस्ती':'माझ्या नोंदी / दुरुस्ती'; }
-function startApp(){ document.body.classList.remove('guest'); setWho(); acnUI(); tab(1); loadInit().then(flush); qInfo(); instUI(); }
+function startApp(){ document.body.classList.remove('guest'); setWho(); acnUI(); tab(1); loadInit().then(()=>{ applyLock(); ensureProfile(); flush(); }); qInfo(); instUI(); }
 $('lf').addEventListener('submit',async ev=>{
   ev.preventDefault(); const u=$('lu').value.trim(), p=$('lp').value.trim();
   if(!u||!p){ $('lerr').textContent='नाव व PIN भरा'; return; }
   $('lb1').disabled=true; $('lerr').textContent='तपासत आहे…';
   try{
     const x=await (await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',u,p})})).json();
-    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],src:x.src,rec:x.rec}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
+    if(x.ok){ ME={u:x.u,p,name:x.name,role:x.role,users:x.users||[],src:x.src,rec:x.rec,mob:x.mob,loc:x.loc}; if($('lr').checked) ls('me',ME); else localStorage.removeItem('me'); $('lp').value=''; startApp(); }
     else{ $('fgl').classList.toggle('hide',!x.reset); $('lerr').textContent=x.error==='locked'?'खूप चुकीचे प्रयत्न – १० मिनिटांनी पुन्हा करा':(x.reset?'PIN चुकीचा आहे. विसरला असल्यास खाली "PIN विसरलात?" दाबा':'नाव किंवा PIN चुकीचा. PIN विसरला असेल तर Admin ला सांगा'); }
-  }catch(e){ $('lerr').textContent='इंटरनेट/URL तपासा'; explainNet(e); }
+  }catch(e){ $('lerr').textContent='इंटरनेट तपासा'; explainNet(e); }
   $('lb1').disabled=false;
 });
 
@@ -466,10 +481,11 @@ const RQ=['आईचे नाव','जन्मगावाचे नाव','�
   RQ.forEach(q=>{ const o=document.createElement('option'); o.value=q; o.textContent=q; sel.appendChild(o); }); });
 const PERR={admin:'या खात्याचा PIN Admin ने दिला आहे – तो फक्त Admin बदलू शकतात. Admin ला सांगा.',norecovery:'या खात्यासाठी रिकव्हरी प्रश्न सेट नाही – Admin ला सांगा.',notfound:'हे Username सापडले नाही',
   wrong:'उत्तर चुकीचे आहे',locked:'खूप चुकीचे प्रयत्न – १५ मिनिटांनी पुन्हा करा',weak:'हा PIN चालणार नाही (सोपा) – दुसरा निवडा',badpin:'PIN ४ ते ६ अंकी असावा',
-  same:'नवा PIN सध्याच्यापेक्षा वेगळा हवा',badrq:'रिकव्हरी प्रश्न निवडा',badans:'उत्तर किमान २ अक्षरांचे हवे',forbidden:'फक्त Admin ला परवानगी आहे'};
+  same:'नवा PIN सध्याच्यापेक्षा वेगळा हवा',badrq:'रिकव्हरी प्रश्न निवडा',badans:'उत्तर किमान २ अक्षरांचे हवे',forbidden:'फक्त Admin ला परवानगी आहे',badmob:'मोबाईल नंबर जुळत नाही / चुकीचा आहे',badloc:'गाव निवडा',noloc:'तुमचे गाव निवडलेले नाही',wrongvillage:'फक्त तुमच्या गावाची परवानगी आहे'};
+const digIn=id=>$(id).addEventListener('input',()=>{ $(id).value=$(id).value.replace(/\D/g,'').slice(0,10); }); digIn('fmb'); digIn('prfmob');
 const pinIn=id=>$(id).addEventListener('input',()=>{ $(id).value=$(id).value.replace(/\D/g,'').slice(0,6); });
 ['fp','fp2','ac1','ac2'].forEach(pinIn);
-function forgotReset(){ ['fq1','fq2a','fq2b','fgo'].forEach(i=>$(i).classList.add('hide')); $('fnext').classList.remove('hide'); $('fu').readOnly=false; ['fa','fp','fp2'].forEach(i=>$(i).value=''); $('ferr').textContent=''; }
+function forgotReset(){ ['fq0','fq1','fq2a','fq2b','fgo'].forEach(i=>$(i).classList.add('hide')); $('fnext').classList.remove('hide'); $('fu').readOnly=false; ['fmb','fa','fp','fp2'].forEach(i=>$(i).value=''); $('ferr').textContent=''; }
 $('fgl').onclick=()=>{ forgotReset(); $('fu').value=$('lu').value.trim().toLowerCase(); $('lf').classList.add('hide'); $('rf').classList.add('hide'); $('ff').classList.remove('hide'); };
 $('fback').onclick=()=>showLogin();
 const rawPost=async o=>(await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})).json();
@@ -479,25 +495,26 @@ $('fnext').onclick=async()=>{
   try{
     const x=await rawPost({action:'resetinfo',u});
     if(!x.ok){ $('ferr').textContent=PERR[x.error]||('त्रुटी: '+(x.error||'')); return; }
-    $('fql').textContent='रिकव्हरी प्रश्न: '+x.q; ['fq1','fq2a','fq2b','fgo'].forEach(i=>$(i).classList.remove('hide')); $('fnext').classList.add('hide'); $('fu').readOnly=true; $('ferr').textContent='';
-  }catch(e){ $('ferr').textContent='इंटरनेट/URL तपासा'; explainNet(e); }
+    $('fql').textContent='रिकव्हरी प्रश्न: '+x.q; ['fq1','fq2a','fq2b','fgo'].concat(x.needMob?['fq0']:[]).forEach(i=>$(i).classList.remove('hide')); $('fnext').classList.add('hide'); $('fu').readOnly=true; $('ferr').textContent='';
+  }catch(e){ $('ferr').textContent='इंटरनेट तपासा'; explainNet(e); }
 };
 $('ff').addEventListener('submit',async ev=>{
   ev.preventDefault(); const u=$('fu').value.trim().toLowerCase(), ra=$('fa').value.trim(), np=$('fp').value, np2=$('fp2').value, E=t=>{ $('ferr').textContent=t; };
+  if(!$('fq0').classList.contains('hide') && !/^[6-9]\d{9}$/.test($('fmb').value)) return E('नोंदणी करताना दिलेला मोबाईल नंबर (१० अंक) लिहा');
   if(ra.replace(/\s/g,'').length<2) return E('रिकव्हरी प्रश्नाचे उत्तर लिहा');
   if(!/^\d{4,6}$/.test(np)) return E('नवीन PIN ४ ते ६ अंकी असावा');
   if(weakPin(np)) return E('हा PIN सोपा आहे (उदा. 1234, 1111) – दुसरा निवडा');
   if(np!==np2) return E('दोन्ही PIN सारखे नाहीत');
   $('fgo').disabled=true; E('बदलत आहे…');
   try{
-    const x=await rawPost({action:'resetpin',u,ra,np});
+    const x=await rawPost({action:'resetpin',u,ra,np,mob:$('fmb').value});
     if(x.ok){ showLogin('✔ PIN बदलला – आता नवीन PIN ने लॉगिन करा'); $('lu').value=u; $('lp').value=''; $('lp').focus(); }
     else E(PERR[x.error]||('त्रुटी: '+(x.error||'')));
-  }catch(e){ E('इंटरनेट/URL तपासा'); explainNet(e); }
+  }catch(e){ E('इंटरनेट तपासा'); explainNet(e); }
   $('fgo').disabled=false;
 });
 // माझे खाते
-function acnUI(){ const need=ME && ME.role!=='admin' && (ME.src!=='self'||!ME.rec) && !sessionStorage.getItem('acnX'); $('acn').style.display=need?'flex':'none'; }
+function acnUI(){ const need=ME && ME.role!=='admin' && (ME.src!=='self'||!ME.rec) && !sessionStorage.getItem('acnX'); $('acbn').style.display=need?'flex':'none'; }
 $('acnx').onclick=()=>{ sessionStorage.setItem('acnX','1'); acnUI(); };
 $('acb').onclick=()=>{ ['ac1','ac2','aca'].forEach(i=>$(i).value=''); $('acq').value=''; $('aerr').textContent=''; $('adlg').showModal(); };
 $('acnb').onclick=()=>$('acb').onclick();
@@ -514,7 +531,7 @@ $('acok').onclick=async()=>{
     const x=await post({action:'account',np,rq,ra});
     if(x.ok){ ME.p=np; ME.src='self'; ME.rec=true; if(localStorage.getItem('me')) ls('me',ME); $('adlg').close(); acnUI(); show('✔ नवा PIN व रिकव्हरी प्रश्न जतन झाला – नवा PIN लक्षात ठेवा','ok',9000); }
     else E(PERR[x.error]||('त्रुटी: '+(x.error||'')));
-  }catch(e){ if(e.message!=='auth') E('इंटरनेट/URL तपासा'); }
+  }catch(e){ if(e.message!=='auth') E('इंटरनेट तपासा'); }
   $('acok').disabled=false;
 };
 // Admin: कर्मचाऱ्यांची यादी व नवीन PIN देणे
@@ -527,7 +544,7 @@ async function loadUsers(){
     x.users.forEach(u=>{
       const c=document.createElement('div'); c.className='card';
       const b=document.createElement('b'); b.textContent=u.name+' ('+u.u+')'; c.appendChild(b);
-      const sm=document.createElement('small'); sm.textContent=`${u.role==='admin'?'Admin':'कर्मचारी'} • PIN: ${u.src==='self'?'स्वतःचा (विसरल्यास स्वतः बदलू शकतो)':'Admin ने दिलेला'} • रिकव्हरी प्रश्न: ${u.rec?'✔ सेट':'✖ नाही'}`; c.appendChild(sm);
+      const sm=document.createElement('small'); sm.textContent=`${u.role==='admin'?'Admin':'कर्मचारी'} • PIN: ${u.src==='self'?'स्वतःचा (विसरल्यास स्वतः बदलू शकतो)':'Admin ने दिलेला'} • रिकव्हरी प्रश्न: ${u.rec?'✔ सेट':'✖ नाही'}${u.role==='admin'?'':` • मोबाईल: ${u.mob||'—'} • गाव: ${u.loc&&u.loc.v?u.loc.v+' ('+u.loc.g+')':'— (अजून निवडले नाही)'}`}`; c.appendChild(sm);
       const bt=document.createElement('button'); bt.type='button'; bt.className='btn sm'; bt.textContent='नवीन PIN द्या';
       bt.onclick=async()=>{
         const np=prompt(`${u.name} साठी नवीन PIN (४ ते ६ अंक):`); if(np===null) return;
@@ -539,8 +556,14 @@ async function loadUsers(){
           else show('✖ '+(PERR[r.error]||r.error||'PIN बदलला नाही'),'no');
         }catch(e){}
       };
-      c.appendChild(bt); box.appendChild(c); });
-  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
+      c.appendChild(bt);
+      if(u.role!=='admin' && u.loc && u.loc.v){
+        const b2=document.createElement('button'); b2.type='button'; b2.className='btn sm'; b2.style.cssText='margin-left:6px;background:var(--c3);color:#fff'; b2.textContent='गाव पुन्हा निवडायला लावा';
+        b2.onclick=async()=>{ if(!confirm(`${u.name} यांचे गाव (${u.loc.v}) काढायचे? त्यांना पुढच्या लॉगिनला नवीन गाव निवडावे लागेल.`)) return;
+          try{ const r=await post({action:'adminclearloc',user:u.u}); if(r.ok){ show('✔ गाव काढले – पुढच्या लॉगिनला '+u.name+' नवीन गाव निवडतील','ok'); loadUsers(); } else show('✖ '+(PERR[r.error]||r.error||'झाले नाही'),'no'); }catch(e){} };
+        c.appendChild(b2); }
+      box.appendChild(c); });
+  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट तपासा'; }
 }
 $('ulb').onclick=loadUsers;
 
@@ -548,10 +571,60 @@ async function loadInit(){
   try{ const r = await (await fetch(SCRIPT_URL)).json(); if(!Array.isArray(r.gp)) throw new Error('bad'); GP=r.gp; BK=r.banks||[]; ls('init',r); }
   catch(e){ const r=ls('init')||{gp:[],banks:[]}; GP=r.gp||[]; BK=r.banks||[]; }
   fill($('dj'), uniq(GP.map(x=>x.j)).map(x=>[x]));
+  if(!$('regj').value) LR.fill(); if(!$('prfj').value) LP.fill();
+  return GP.length;
 }
 const talukas = j => uniq(GP.filter(x=>x.j===j).map(x=>x.t));
 const gpsOf = (j,t) => { const s=new Map(); GP.filter(x=>x.j===j&&x.t===t).forEach(x=>s.set(x.e,x.m)); return [...s]; };
 const findGP = (j,t,raw) => GP.find(x=>x.j===j&&x.t===t&&(x.e.toLowerCase()===raw.toLowerCase()||x.m===raw));
+
+// ===== गाव निवडण्यासाठी (नोंदणी + माहिती पूर्ण करा) : जिल्हा → तालुका → ग्रामपंचायत → गाव =====
+function locUI(pre){
+  const J=$(pre+'j'), T=$(pre+'t'), G=$(pre+'g'), V=$(pre+'v');
+  const opt=(sel,items,ph)=>{ sel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent=ph; sel.appendChild(o);
+    items.forEach(([v,l])=>{ const x=document.createElement('option'); x.value=v; x.textContent=l||v; sel.appendChild(x); }); };
+  const clr=(a)=>{ if(a<2) opt(T,[],'तालुका निवडा'); if(a<3) opt(G,[],'ग्रामपंचायत निवडा'); if(a<4) opt(V,[],'गाव निवडा'); };
+  J.onchange=()=>{ clr(1); opt(T, talukas(J.value).map(x=>[x]), 'तालुका निवडा'); };
+  T.onchange=()=>{ clr(2); opt(G, gpsOf(J.value,T.value).map(([e,m])=>[e,(m?m+' ('+e+')':e)]), 'ग्रामपंचायत निवडा'); };
+  G.onchange=()=>{ clr(3); opt(V, uniq(GP.filter(x=>x.j===J.value&&x.t===T.value&&x.e===G.value).map(x=>x.v)).map(x=>[x]), 'गाव निवडा'); };
+  return { fill:()=>{ opt(J, uniq(GP.map(x=>x.j)).map(x=>[x]), 'जिल्हा निवडा'); clr(1); },
+           get:()=>({j:J.value,t:T.value,g:G.value,v:V.value}) };
+}
+const LR=locUI('reg'), LP=locUI('prf');
+
+// ===== कर्मचाऱ्याचे गाव: लॉगिननंतर फक्त त्याचेच गाव (Admin ला सर्व) =====
+const isLocked = () => !!(ME && ME.role!=='admin' && ME.loc && ME.loc.v);
+function clearData(){ WC.clear(); RW=[]; W=[]; wKey=''; mobReady=false; PICK=null; $('rr').innerHTML=''; $('mr').innerHTML=''; }
+function applyLock(){
+  const L=isLocked(); ['j','t','g','vl','mj','mt','mg','mv'].forEach(id=>$(id).readOnly=L);
+  clearData(); if(!L) return;
+  const l=ME.loc;
+  $('j').value=l.j; $('t').value=l.t; $('g').value=l.g; $('gm').value=l.gm||''; $('vl').value=l.v; fill($('dv'),[[l.v]]);
+  $('mj').value=l.j; $('mt').value=l.t; $('mg').value=l.g; $('mv').value=l.v;
+  loadRegWorkers({e:l.g,m:l.gm||''});
+}
+// जुन्या खात्यांना मोबाईल / गाव नसेल तर एकदा भरायला लावतो (ते भरेपर्यंत ॲप वापरता येत नाही)
+const needProf = () => !!(ME && ME.role!=='admin' && (!ME.mob || !(ME.loc&&ME.loc.v)));
+function ensureProfile(){
+  const d=$('pdlg');
+  if(!needProf()){ if(d.open) d.close(); return; }
+  $('pmw').style.display=ME.mob?'none':''; $('ppl').style.display=(ME.loc&&ME.loc.v)?'none':'';
+  if(!d.open){ $('perr').textContent=''; d.showModal(); }
+}
+$('pdlg').addEventListener('cancel',e=>e.preventDefault());
+$('pox').onclick=()=>{ $('pdlg').close(); logout(false); };
+$('pok').onclick=async()=>{
+  const E=t=>{ $('perr').textContent=t; }, mob=$('prfmob').value.trim(), L=LP.get(), needM=!ME.mob, needL=!(ME.loc&&ME.loc.v);
+  if(needM && !/^[6-9]\d{9}$/.test(mob)) return E('मोबाईल नंबर १० अंकी असावा (६ ते ९ ने सुरू होणारा)');
+  if(needL && !(L.j&&L.t&&L.g&&L.v)) return E(GP.length?'जिल्हा, तालुका, ग्रामपंचायत व गाव – चारही निवडा':'गावांची यादी आली नाही – इंटरनेट तपासा');
+  E('जतन होत आहे…'); $('pok').disabled=true;
+  try{
+    const x=await post({action:'profile',mob,j:L.j,t:L.t,g:L.g,v:L.v});
+    if(x.ok){ ME.mob=x.mob; ME.loc=x.loc; if(localStorage.getItem('me')) ls('me',ME); $('pdlg').close(); setWho(); applyLock(); show('✔ माहिती जतन झाली'+(x.loc&&x.loc.v?' – आता फक्त '+x.loc.v+' गावाची माहिती दिसेल':''),'ok',8000); }
+    else E(PERR[x.error]||('त्रुटी: '+(x.error||'')));
+  }catch(e){ if(e.message!=='auth') E('इंटरनेट तपासा'); }
+  $('pok').disabled=false;
+};
 
 // ===== ठिकाण =====
 $('j').addEventListener('input',()=>fill($('dt'), talukas($('j').value.trim()).map(x=>[x])));
@@ -635,7 +708,7 @@ async function flush(){
   if(!ME) return; const all=ls('q')||[], left=[]; let skipped=0;
   for(const it of all){
     if(it.u!==ME.u){ left.push(it); continue; }
-    try{ const x=await post({action:'save',...it.rec}); if(!x.ok){ if(x.status==='exists'||x.status==='locked') skipped++; else left.push(it); } }
+    try{ const x=await post({action:'save',...it.rec}); if(!x.ok){ if(x.status==='exists'||x.status==='locked'||x.status==='wrongvillage') skipped++; else left.push(it); } }
     catch(e){ left.push(it); }
   }
   ls('q',left); qInfo();
@@ -655,7 +728,7 @@ async function openEditFor(gpE,fam,ap){
     const x=await post({action:'list',key:{gpE:gpE,family:fam,applicant:ap}});
     if(x.ok && x.entries && x.entries.length) editEntry(x.entries[0]);
     else show('ही नोंद तुमच्या यादीत सापडली नाही – ती दुसऱ्या कर्मचाऱ्याने केलेली असू शकते; त्यांना किंवा Admin ला सांगा','no');
-  }catch(e){ if(e.message!=='auth') show('इंटरनेट/URL तपासा','no'); }
+  }catch(e){ if(e.message!=='auth') show('इंटरनेट तपासा','no'); }
 }
 // ===== जतन / दुरुस्ती =====
 function busy(b){ $('sb').disabled=b; $('sb').textContent=b?'जतन होत आहे…':(EDIT?'दुरुस्ती जतन करा':'जतन करा'); }
@@ -707,9 +780,9 @@ function resetForm(){
   if(!keep){ $('jc').value='MH-'; $('fm').value=''; }
   $('same').checked=true; $('acn').readOnly=true; refreshBanks(true);
   document.querySelectorAll('.err').forEach(e=>e.textContent=''); document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
-  PICK=null; $('rq').value=''; $('rr').innerHTML='';
+  PICK=null; $('rqs').value=''; $('rr').innerHTML='';
   $('rh').textContent=RW.length?`${RW.length} मजूर यादीत – पुढचे नाव किंवा / नंतरचा क्रमांक टाइप करा`:'';
-  (keep?$('ap'):(RW.length?$('rq'):$('jc'))).focus();
+  (keep?$('ap'):(RW.length?$('rqs'):$('jc'))).focus();
 }
 window.addEventListener('online',flush);
 
@@ -747,7 +820,7 @@ async function loadEntries(){
       [`${e.gpM||e.gpE} • ${e.village}`,`Family ID ${e.family} • अर्जदार ${e.applicant} • आधार ${mask(e.aadhaar)}`,`नोंद करणारा: ${e.byName||'—'}`].forEach(t=>{ const s=document.createElement('small'); s.textContent=t; c.appendChild(s); });
       const bt=document.createElement('button'); bt.type='button'; bt.className='btn sm'; bt.textContent='दुरुस्त करा'; bt.onclick=()=>editEntry(e); c.appendChild(bt);
       box.appendChild(c); });
-  }catch(e){ if(e.message!=='auth') $('lm').textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('lm').textContent='इंटरनेट तपासा'; }
 }
 $('ls').onclick=loadEntries;
 $('lq').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); loadEntries(); } });
@@ -773,7 +846,7 @@ async function loadMyVillages(){
     x.villages.forEach((v,i)=>{ const o=document.createElement('option'); o.value=String(i); o.textContent=`${v.village} (${v.n} नोंदी) – ${v.gpE}`; o.dataset.v=v.village; o.dataset.g=v.gpE; sel.appendChild(o); });
     if(cur) for(const o of sel.options) if(o.value===cur) sel.value=cur;
     $('pvh').textContent=x.villages.length?`${x.villages.length} गावांत नोंदी आहेत`:'';
-  }catch(e){ if(e.message!=='auth') $('pvh').textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('pvh').textContent='इंटरनेट तपासा'; }
 }
 $('lb').addEventListener('change',()=>{ loadMyVillages(); });
 function printMine(r,vname){
@@ -808,7 +881,7 @@ $('pvb').onclick=async()=>{
     if(!x.ok){ $('pvm').textContent='त्रुटी: '+(x.error||''); }
     else if(!x.entries.length){ $('pvm').textContent='या गावात नोंदी सापडल्या नाहीत'; }
     else { $('pvm').textContent=`${x.entries.length} नोंदी – प्रिंट विंडो उघडेल: "Save as PDF" निवडा`; printMine(x,o.dataset.v); }
-  }catch(e){ if(e.message!=='auth') $('pvm').textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('pvm').textContent='इंटरनेट तपासा'; }
   $('pvb').disabled=false;
 };
 
@@ -835,7 +908,7 @@ async function report(kind,btn){
     }
     const nm='ABPS_'+REPN[kind]+((from||to)?'_'+(from||'')+'_'+(to||''):'')+'.xlsx';
     XLSX.writeFile(wb,nm); $('rm').textContent='✔ डाउनलोड झाली: '+nm;
-  }catch(e){ if(e.message!=='auth') $('rm').textContent='अहवाल अयशस्वी – इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('rm').textContent='अहवाल अयशस्वी – इंटरनेट तपासा'; }
   finally{ btn.disabled=false; }
 }
 document.querySelectorAll('[data-rep]').forEach(b=>b.addEventListener('click',()=>report(b.dataset.rep,b)));
@@ -885,7 +958,7 @@ $('rpb').onclick=async()=>{
     const ex=(x.extra||[]).filter(r=>!vOk||r[2].toLowerCase()===v);
     if(!list.length && !ex.length) M.textContent='या ग्रामपंचायतीची मजूर यादी / नोंदी नाहीत';
     else { M.textContent=`${list.length} मजूर, ${ex.length?ex.length+' यादीत न जुळलेल्या नोंदी – ':''}प्रिंट विंडो उघडेल: "Save as PDF" निवडा`; printReg(list,m,vOk?$('vl').value.trim():'',ex); }
-  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट तपासा'; }
   $('rpb').disabled=false;
 };
 
@@ -912,7 +985,7 @@ $('pdb').onclick=async()=>{
     if(!x.ok) M.textContent='त्रुटी: '+(x.error||'');
     else if(!x.entries.length) M.textContent='अजून कोणतीही नोंद दुरुस्त केलेली नाही';
     else { M.textContent=`${x.entries.length} दुरुस्त्या – प्रिंट विंडो उघडेल: "Save as PDF" निवडा`; printEdits(x); }
-  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट तपासा'; }
   $('pdb').disabled=false;
 };
 
@@ -928,7 +1001,7 @@ async function loadMyMob(){
       const b=document.createElement('b'); b.textContent=e.name; c.appendChild(b);
       [`📱 ${e.mobile}`,`${e.gpM||e.gpE} • ${e.village} • अर्जदार ${e.applicant}`,`जॉबकार्ड: ${e.jobcard}`,`${ME.role==='admin'?e.by+' • ':''}${e.time}`].forEach(t=>{ const s=document.createElement('small'); s.textContent=t; c.appendChild(s); });
       box.appendChild(c); });
-  }catch(e){ if(e.message!=='auth') $('mmh').textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('mmh').textContent='इंटरनेट तपासा'; }
 }
 $('mmb').onclick=loadMyMob;
 
@@ -942,7 +1015,7 @@ function xVillages(){
 $('xj').addEventListener('input',()=>{ fill($('dxt'), talukas($('xj').value.trim()).map(x=>[x])); xVillages(); });
 $('xt').addEventListener('input',()=>{ fill($('dxg'), gpsOf($('xj').value.trim(),$('xt').value.trim())); xVillages(); });
 $('xg').addEventListener('input',()=>{ const m=findGP($('xj').value.trim(),$('xt').value.trim(),$('xg').value.trim()); if(m) $('xg').value=m.e; xVillages(); });
-const SRV_VER='2026-12-14-a';
+const SRV_VER='2026-12-16-a';
 function srvNote(r){
   let t='';
   if(!r.ver) t+='⚠ जुनी Code.gs चालू आहे – नवीन Code.gs पेस्ट करून Deploy → Manage deployments → Edit → New version द्या. ';
@@ -970,7 +1043,7 @@ async function dl(kind){
     if(dn) dnote+=` (त्यातील ${dn}: तेच नाव, वेगळा अर्जदार क्र. – शेवटचा बदल ग्राह्य).`;
     if(da) dnote+=` ⚠ शीटमध्येच ${da} दुबार ओळी आहेत – "🧹 दुबार नोंदी तपासा" ने कायमच्या काढा.`;
     XLSX.writeFile(wb,nm); $('xm').textContent=pre+`${n} नोंदी डाउनलोड झाल्या (शीटमध्ये एकूण ${total} अनोख्या नोंदी): ${nm}.`+dnote+warn;
-  }catch(e){ if(e.message!=='auth') $('xm').textContent='डाउनलोड अयशस्वी – इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') $('xm').textContent='डाउनलोड अयशस्वी – इंटरनेट तपासा'; }
 }
 $('xdd').onclick=async()=>{
   const box=$('xdt'); box.textContent='तपासत आहे…'; $('xdr').style.display='none';
@@ -983,7 +1056,7 @@ $('xdd').onclick=async()=>{
     r.sample.forEach(x=>L.push(`• ${x.gp} / Family ${x.family}: "${x.name}" अर्जदार ${x.applicant} काढली (${x.why==='name'?'तेच नाव, वेगळा अर्जदार क्र.':'तोच अर्जदार क्र.'}) → राहते: अर्जदार ${x.keepApplicant} "${x.keepName}"`));
     if(r.dupA>r.sample.length) L.push(`… आणखी ${r.dupA-r.sample.length}`);
     box.textContent=L.join('\n'); $('xdr').style.display='';
-  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट तपासा'; }
 };
 $('xdr').onclick=async()=>{
   if(!confirm('दुबार ओळी काढायच्या का? आधी दोन्ही शीटचा बॅकअप टॅब बनेल आणि काढलेल्या ओळी "Edit History" मध्ये राहतील.')) return;
@@ -992,7 +1065,7 @@ $('xdr').onclick=async()=>{
     const r=await post({action:'dedupe',dry:false});
     if(!r.ok){ box.textContent='त्रुटी: '+(r.error||''); }
     else { box.textContent=`✔ Aadhaar मधून ${r.removed.a} आणि Bank मधून ${r.removed.b} दुबार ओळी काढल्या. बॅकअप टॅब: ${(r.backups||[]).join(', ')||'—'}. काढलेल्या ओळी "Edit History" टॅबमध्ये आहेत.`; $('xdr').style.display='none'; }
-  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट तपासा'; }
   $('xdr').disabled=false;
 };
 $('xdg').onclick=async()=>{
@@ -1009,7 +1082,7 @@ $('xdg').onclick=async()=>{
     if(r.oldTabs&&r.oldTabs.length) L.push('मास्टर फाइलमधील जुने (एकत्र केलेले) टॅब: '+r.oldTabs.join(', '));
     L.push(`ग्रामपंचायत नावे (${r.gpCount}): `+r.gps.map(x=>`${x.gp} ${x.n}`).join(', '));
     box.textContent=L.join('\n');
-  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') box.textContent='इंटरनेट तपासा'; }
 };
 $('xa').onclick=()=>dl('a'); $('xb').onclick=()=>dl('b');
 
@@ -1068,12 +1141,12 @@ async function loadRegWorkers(m){
     fill($('dv'), uniq(RW.map(w=>w.village).concat(GP.filter(x=>x.j===j&&x.t===t&&x.e===m.e).map(x=>x.v))).map(v=>[v]));
     $('rh').textContent=RW.length?`${RW.length} मजूर यादीत – नाव किंवा / नंतरचा क्रमांक टाइप करा (गाव निवडले असेल तर फक्त त्या गावातील)`:'या ग्रामपंचायतीची मजूर यादी नाही – खाली स्वतः माहिती भरा';
     renderReg();
-  }catch(e){ if(e.message!=='auth' && id===rwId) $('rh').textContent='यादी आणता आली नाही (इंटरनेट/URL) – खाली स्वतः भरू शकता'; }
+  }catch(e){ if(e.message!=='auth' && id===rwId) $('rh').textContent='यादी आणता आली नाही (इंटरनेट) – खाली स्वतः भरू शकता'; }
 }
 function renderReg(){
   const box=$('rr'); box.innerHTML='';
   if(!RW.length) return;
-  const out=searchW(RW,$('rq').value,$('vl').value);
+  const out=searchW(RW,$('rqs').value,$('vl').value);
   if(out===null){ return; }
   $('rh').textContent=out.length?`${out.length} सापडले${out.length>20?' (पहिले २० दाखवले – अजून टाइप करा)':''}`:'कोणी सापडले नाही';
   out.slice(0,20).forEach(w=>{
@@ -1091,17 +1164,17 @@ function pickWorker(w){
   $('fm').value=cleanFam(w.jobcard.split('/')[1]||'');
   $('ap').value=(w.applicant||'').replace(/\D/g,'').slice(0,3);
   setVal('nm',w.nameE); $('mb').value=(w.mobile||'').slice(0,10);
-  $('rr').innerHTML=''; $('rq').value='';
+  $('rr').innerHTML=''; $('rqs').value='';
   $('rh').textContent='✔ निवडले: '+wTitle(w)+' – आता आधार व बँक तपशील भरा';
   document.querySelectorAll('.err').forEach(e=>e.textContent=''); document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
   $('aa').focus();
 }
-$('rq').addEventListener('input',renderReg);
-$('vl').addEventListener('input',()=>{ if($('rq').value) renderReg(); });
+$('rqs').addEventListener('input',renderReg);
+$('vl').addEventListener('input',()=>{ if($('rqs').value) renderReg(); });
 
 // ===== मोबाईल टॅब =====
 let W=[], wKey='', mobReady=false, mobLoadId=0;
-function mobInit(){ if(mobReady) return; mobReady=true; const s=ls('mloc'); if(s&&s.j){ setVal('mj',s.j); setVal('mt',s.t); setVal('mg',s.g); } }
+function mobInit(){ if(mobReady) return; mobReady=true; if(isLocked()){ loadWorkers({e:ME.loc.g,m:ME.loc.gm||''}); return; } const s=ls('mloc'); if(s&&s.j){ setVal('mj',s.j); setVal('mt',s.t); setVal('mg',s.g); } }
 $('mj').addEventListener('input',()=>fill($('dmt'), talukas($('mj').value.trim()).map(x=>[x])));
 $('mt').addEventListener('input',()=>fill($('dmg'), gpsOf($('mj').value.trim(),$('mt').value.trim())));
 $('mg').addEventListener('input',()=>{
@@ -1121,7 +1194,7 @@ async function loadWorkers(m){
     fill($('dmv'), uniq(W.map(w=>w.village)).map(v=>[v]));
     $('mi').textContent=W.length?`${W.length} मजूर लोड झाले – खाली शोध सुरू करा`:'या ग्रामपंचायतीचे मजूर यादीत नाहीत (Admin ने Workers शीटमध्ये यादी भरावी)';
     renderRes();
-  }catch(e){ if(e.message!=='auth' && id===mobLoadId) $('mi').textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth' && id===mobLoadId) $('mi').textContent='इंटरनेट तपासा'; }
 }
 function renderRes(){
   const box=$('mr'); box.innerHTML='';
@@ -1201,7 +1274,7 @@ $('pdfb').onclick=async()=>{
     if(cur.length) parts.push(cur);
     PDF={parts,j,t,gp:gm?gm.e:'',v:$('mv').value.trim(),mode:$('pm').value,idx:0};
     printPart(0);
-  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट/URL तपासा'; }
+  }catch(e){ if(e.message!=='auth') M.textContent='इंटरनेट तपासा'; }
   finally{ $('pdfb').disabled=false; }
 };
 
@@ -1225,20 +1298,11 @@ $('instBtn').onclick=async()=>{
 };
 $('instX').onclick=()=>{ sessionStorage.setItem('instX','1'); $('inst').classList.remove('show'); };
 
-// ===== सर्व्हर URL जतन =====
-$('su').value=urlMissing()?'':SCRIPT_URL;
-$('sus').onclick=()=>{
-  const u=$('su').value.trim();
-  if(!/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/.test(u)){ $('serr').textContent='ही URL चुकीची दिसते – ती https://script.google.com/macros/s/…/exec अशी असावी'; return; }
-  try{ localStorage.setItem('scriptUrl',u); }catch(e){}
-  SCRIPT_URL=u; $('serr').textContent=''; show('✔ सर्व्हर URL जतन झाली – आता लॉगिन करा','ok'); loadInit();
-};
-
 // ===== सुरुवात =====
 ME=ls('me');
 if(ME){ startApp();
-  post({action:'login'}).then(x=>{ if(x.ok){ ME.name=x.name; ME.role=x.role; ME.users=x.users||[]; ME.src=x.src; ME.rec=x.rec; ls('me',ME); setWho(); acnUI(); } }).catch(()=>{});
-} else { showLogin(); if(urlMissing()){ $('lerr').textContent='सर्व्हर URL सेट नाही – खाली "⚙ सर्व्हर URL" उघडून टाका'; $('sud').open=true; } }
+  post({action:'login'}).then(x=>{ if(x.ok){ const before=JSON.stringify(ME.loc||null); ME.name=x.name; ME.role=x.role; ME.users=x.users||[]; ME.src=x.src; ME.rec=x.rec; ME.mob=x.mob; ME.loc=x.loc; ls('me',ME); setWho(); acnUI(); if(JSON.stringify(ME.loc||null)!==before) applyLock(); ensureProfile(); } }).catch(()=>{});
+} else { showLogin(); loadInit(); }
 </script>
 </body>
 </html>

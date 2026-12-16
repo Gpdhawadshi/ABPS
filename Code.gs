@@ -10,8 +10,10 @@
  *   GP_List  : ड्रॉपडाउनसाठी ठिकाणांची यादी (जिल्हा, तालुका, GP, गाव). स्वतः भरू नका –
  *              Workers भरल्यावर buildGpList() Run करा, ती आपोआप बनते.
  *   Banks    : A=बँकेचा प्रकार (Commercial Bank / Co-operative Bank / Post Office), B=बँकेचे नाव
- *   Users    : कर्मचारी ॲपमध्ये स्वतः Username/PIN बनवतात; Admin करायचे असेल तर Role मध्ये admin लिहा.
- *   Settings : "Registration Code" च्या शेजारी कोड लिहिला तर फक्त तो कोड माहीत असलेले नोंदणी करू शकतात.
+ *   Users    : कर्मचारी ॲपमध्ये स्वतः Username/PIN/मोबाईल/गाव निवडून खाते बनवतात (नोंदणीला कोड लागत नाही); Admin करायचे असेल तर Role मध्ये admin लिहा.
+ *              स्तंभ H = मोबाईल, I-L = जिल्हा/तालुका/ग्रामपंचायत/गाव. कर्मचारी फक्त त्याच्या गावाचा डेटा पाहतो/भरतो; Admin ला सर्व दिसते.
+ *              कर्मचाऱ्याचे गाव बदलायचे असेल तर I-L स्तंभ रिकामे करा (किंवा ॲपमधून "गाव पुन्हा निवडायला लावा") – पुढच्या लॉगिनला तो नवीन गाव निवडतो.
+ *   Settings : (आता वापरली जात नाही – नोंदणीला कोड लागत नाही.)
  *
  * ===== फाइल २: डेटा फाइल (ॲपने भरलेला सर्व डेटा) – setup() आपोआप बनवते, लिंक Logs मध्ये दिसते =====
  *   Aadhaar Data, Bank Data, Mobile Data, Log
@@ -23,10 +25,10 @@
  */
 const DATA_FILE_ID = '';   // ऐच्छिक: वेगळ्या डेटा फाइलचा ID. रिकामा = setup() नवीन फाइल बनवते व लक्षात ठेवते.
 const DATA_TABS = ['Aadhaar Data','Bank Data','Mobile Data','Log','Edit History'];
-const VER = '2026-12-14-a';   // ॲपच्या Excel टॅबमध्ये दिसते – नवीन Code.gs Deploy झाली का ते तपासण्यासाठी
+const VER = '2026-12-16-a';   // ॲपच्या Excel टॅबमध्ये दिसते – नवीन Code.gs Deploy झाली का ते तपासण्यासाठी
 const GH = ['Jilha','Taluka','GP_English','GP_Marathi','Village'];
 const BKH = ['Bank Type','Bank Name'];
-const UH = ['Username','PIN','Name','Role','PIN Source','Recovery Question','Recovery Answer (hash)'];
+const UH = ['Username','PIN','Name','Role','PIN Source','Recovery Question','Recovery Answer (hash)','Mobile No','Jilha','Taluka','GP_English','Village'];
 // PIN Source: self = कर्मचाऱ्याने स्वतः ठेवलेला PIN (तोच PIN विसरल्यास स्वतः बदलू शकतो); admin/रिकामे = Admin ने दिलेला PIN (फक्त Admin बदलू शकतो).
 const RQ_ = ['आईचे नाव','जन्मगावाचे नाव','पहिल्या शाळेचे नाव','सर्वात जवळच्या मित्राचे नाव','आवडत्या ठिकाणाचे नाव'];
 const AH = ['Panchayat','Village','Family ID','Applicant No','Name','Aadhaar No','Name as per Aadhaar','Mobile No',
@@ -64,14 +66,14 @@ function sh_(name, head){
     if(name === 'Mobile Data'){ sh.getRange('F:G').setNumberFormat('@'); sh.getRange('I:I').setNumberFormat('@'); }
   }
   const cache = CacheService.getScriptCache();
-  if(cache.get('mig4_' + name)) return sh;
+  if(cache.get('mig5_' + name)) return sh;
   if(name === 'Aadhaar Data'){
     for(let c = 8; c <= 14; c++) if(s_(sh.getRange(1,c).getValue()) === '') sh.getRange(1,c).setValue(head[c-1]).setFontWeight('bold');
     [9, 10, 11, 12, 13, 14].forEach(c => { if(!sh.isColumnHiddenByUser(c)) sh.hideColumns(c); });
   }
   if(name === 'Users'){
-    for(let c = 5; c <= 7; c++) if(s_(sh.getRange(1,c).getValue()) === '') sh.getRange(1,c).setValue(head[c-1]).setFontWeight('bold').setBackground('#d9ead3');
-    sh.getRange('B:B').setNumberFormat('@'); sh.getRange('G:G').setNumberFormat('@');
+    for(let c = 5; c <= 12; c++) if(s_(sh.getRange(1,c).getValue()) === '') sh.getRange(1,c).setValue(head[c-1]).setFontWeight('bold').setBackground('#d9ead3');
+    sh.getRange('B:B').setNumberFormat('@'); sh.getRange('G:H').setNumberFormat('@');
   }
   if(name === 'Bank Data'){
     if(s_(sh.getRange(1,10).getValue()) !== 'Village (helper)'){
@@ -84,12 +86,12 @@ function sh_(name, head){
     if(s_(sh.getRange(1,13).getValue()) === '') sh.getRange(1,13).setValue('Updated (helper)').setFontWeight('bold');
     [10, 11, 12, 13].forEach(c => { if(!sh.isColumnHiddenByUser(c)) sh.hideColumns(c); });
   }
-  cache.put('mig4_' + name, '1', 21600);
+  cache.put('mig5_' + name, '1', 21600);
   return sh;
 }
 
 function setup(){
-  CacheService.getScriptCache().removeAll(['mig4_Aadhaar Data','mig4_Bank Data']);
+  CacheService.getScriptCache().removeAll(['mig5_Aadhaar Data','mig5_Bank Data','mig5_Users']);
   sh_('Aadhaar Data', AH); sh_('Bank Data', BH); sh_('Mobile Data', MH); sh_('Log', LH); sh_('Edit History', HH);
   const d = dataSS_(), s1 = d.getSheetByName('Sheet1');
   if(s1 && d.getSheets().length > 1) d.deleteSheet(s1);
@@ -100,8 +102,6 @@ function setup(){
   if(u.getLastRow() < 2) u.appendRow(['admin','CHANGE-ME-9156','Admin','admin']);   // हा PIN बदला (किंवा नवीन admin ॲपमध्ये बनवून Role admin करा)
   const w = sh_('Workers', WH);
   if(w.getLastRow() < 2) w.appendRow(['Satara','Satara','Sample GP','नमुना ग्रामपंचायत','Sample Village','MH-11-001-002-001/1','1','सीता पाटील','Sita Patil']);
-  const st = sh_('Settings', ['Setting','Value']);
-  if(st.getLastRow() < 2) st.appendRow(['Registration Code','']);
   const b = sh_('Banks', BKH);
   if(b.getLastRow() < 2){
     [['Commercial Bank','State Bank of India'],['Commercial Bank','Bank of Maharashtra'],['Commercial Bank','Bank of India'],
@@ -117,7 +117,8 @@ function users_(){
   const m = {};
   sh_('Users', UH).getDataRange().getValues().slice(1).forEach((r, i) => {
     if(s_(r[0])) m[n_(r[0])] = {u:s_(r[0]), p:s_(r[1]), name:s_(r[2]) || s_(r[0]), role:n_(r[3]) === 'admin' ? 'admin' : 'user',
-      src:n_(r[4]) === 'self' ? 'self' : 'admin', rq:s_(r[5]), ra:s_(r[6]), row:i + 2};
+      src:n_(r[4]) === 'self' ? 'self' : 'admin', rq:s_(r[5]), ra:s_(r[6]), mob:s_(r[7]),
+      loc:s_(r[11]) ? {j:s_(r[8]), t:s_(r[9]), g:s_(r[10]), v:s_(r[11])} : null, row:i + 2};
   });
   return m;
 }
@@ -135,6 +136,8 @@ function userUpdate_(usr, f){
   if(f.src !== undefined) sh.getRange(usr.row, 5).setValue(f.src);
   if(f.rq !== undefined) sh.getRange(usr.row, 6).setValue(f.rq);
   if(f.ra !== undefined) sh.getRange(usr.row, 7).setNumberFormat('@').setValue(f.ra);
+  if(f.mob !== undefined) sh.getRange(usr.row, 8).setNumberFormat('@').setValue(f.mob);
+  if(f.loc !== undefined) sh.getRange(usr.row, 9, 1, 4).setNumberFormat('@').setValues([[f.loc ? f.loc.j : '', f.loc ? f.loc.t : '', f.loc ? f.loc.g : '', f.loc ? f.loc.v : '']]);
 }
 // PIN विसरल्यावर: फक्त स्वतः PIN ठेवलेल्या व रिकव्हरी उत्तर सेट असलेल्या खात्यांसाठी. Admin ने दिलेल्या PIN साठी हा पर्याय नाही.
 function resetinfo_(d){
@@ -142,7 +145,7 @@ function resetinfo_(d){
   if(!usr) return {ok:false, error:'notfound'};
   if(usr.src !== 'self') return {ok:false, error:'admin'};
   if(!usr.rq || !usr.ra) return {ok:false, error:'norecovery'};
-  return {ok:true, q:usr.rq};
+  return {ok:true, q:usr.rq, needMob:!!usr.mob};
 }
 function resetpin_(d){
   const cache = CacheService.getScriptCache(), fk = 'rfail_' + n_(d.u);
@@ -154,6 +157,7 @@ function resetpin_(d){
     if(usr.src !== 'self') return {ok:false, error:'admin'};
     if(!usr.rq || !usr.ra) return {ok:false, error:'norecovery'};
     const pe = pinErr_(s_(d.np)); if(pe) return {ok:false, error:pe === 'badpin' ? 'badpin' : 'weak'};
+    if(usr.mob && s_(d.mob) !== usr.mob){ cache.put(fk, String((+cache.get(fk) || 0) + 1), 900); return {ok:false, error:'badmob'}; }
     if(ansHash_(usr.u, d.ra) !== usr.ra){ cache.put(fk, String((+cache.get(fk) || 0) + 1), 900); return {ok:false, error:'wrong'}; }
     userUpdate_(usr, {p:s_(d.np)});
     cache.remove(fk); cache.remove('fail_' + n_(d.u));
@@ -182,7 +186,49 @@ function adminsetpin_(d, me, users){
 }
 function userslist_(me, users){
   if(me.role !== 'admin') return {ok:false, error:'forbidden'};
-  return {ok:true, users:Object.keys(users).map(k => ({u:users[k].u, name:users[k].name, role:users[k].role, src:users[k].src, rec:!!(users[k].rq && users[k].ra)}))};
+  return {ok:true, users:Object.keys(users).map(k => ({u:users[k].u, name:users[k].name, role:users[k].role, src:users[k].src, rec:!!(users[k].rq && users[k].ra), mob:users[k].mob, loc:users[k].loc}))};
+}
+
+// ===== कर्मचाऱ्याचे गाव (प्रत्येक कर्मचारी = एक गाव) =====
+// GP_List मधून अचूक (जिल्हा, तालुका, ग्रामपंचायत, गाव) शोधतो – साठवताना GP_List मधील नेमके स्पेलिंग वापरतो.
+function findLoc_(j, t, g, v){
+  const row = sh_('GP_List', GH).getDataRange().getValues().slice(1).find(r => n_(r[0]) === n_(j) && n_(r[1]) === n_(t) && n_(r[2]) === n_(g) && n_(r[4]) === n_(v));
+  return row ? {j:s_(row[0]), t:s_(row[1]), g:s_(row[2]), gm:s_(row[3]), v:s_(row[4])} : null;
+}
+const locOut_ = l => l ? {j:l.j, t:l.t, g:l.g, gm:s_(l.gm) || gpMr_(l.j, l.t, l.g), v:l.v} : null;
+function gpMr_(j, t, g){
+  const row = sh_('GP_List', GH).getDataRange().getValues().slice(1).find(r => n_(r[0]) === n_(j) && n_(r[1]) === n_(t) && n_(r[2]) === n_(g) && s_(r[3]));
+  return row ? s_(row[3]) : '';
+}
+// Admin = सर्वत्र परवानगी. कर्मचारी = फक्त स्वतःच्या गावात (ग्रामपंचायत + गाव जुळले पाहिजे).
+const inLoc_ = (me, gpE, vil) => me.role === 'admin' || !!(me.loc && n_(gpE) === n_(me.loc.g) && n_(vil) === n_(me.loc.v));
+const WRONGVIL_ = me => ({ok:false, status:'wrongvillage', error: me.loc ? 'तुम्हाला फक्त तुमच्या गावाची (' + me.loc.v + ') नोंद करता येते' : 'तुमचे गाव निवडलेले नाही – पुन्हा लॉगिन करून गाव निवडा'});
+
+// जुन्या कर्मचाऱ्यांसाठी (मोबाईल/गाव नसलेल्या): फक्त रिकाम्या गोष्टी भरता येतात. गाव एकदा ठरल्यावर फक्त Admin बदलू शकतात.
+function profile_(d, usr){
+  if(usr.role === 'admin') return {ok:true, mob:usr.mob, loc:locOut_(usr.loc)};
+  const f = {};
+  if(!usr.mob){
+    if(!/^[6-9]\d{9}$/.test(s_(d.mob))) return {ok:false, error:'badmob'};
+    f.mob = s_(d.mob);
+  }
+  if(!usr.loc){
+    const l = findLoc_(d.j, d.t, d.g, d.v);
+    if(!l) return {ok:false, error:'badloc'};
+    f.loc = l;
+  }
+  if(Object.keys(f).length){
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try{ userUpdate_(usr, f); } finally { lock.releaseLock(); }
+  }
+  return {ok:true, mob:f.mob || usr.mob, loc:locOut_(f.loc || usr.loc)};
+}
+// Admin: कर्मचाऱ्याचे गाव काढून टाकतो – त्याला पुढच्या लॉगिनला पुन्हा गाव निवडावे लागते.
+function adminclearloc_(d, me, users){
+  if(me.role !== 'admin') return {ok:false, error:'forbidden'};
+  const t = users[n_(d.user)]; if(!t) return {ok:false, error:'notfound'};
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try{ userUpdate_(t, {loc:null}); return {ok:true, u:t.u}; } finally { lock.releaseLock(); }
 }
 
 // फक्त GP/बँकेची यादी सार्वजनिक (संवेदनशील माहिती नाही)
@@ -301,14 +347,16 @@ function doPost_(e){
   const usr = users[key];
   if(!usr || usr.p !== s_(d.p)){ cache.put(fk, String((+cache.get(fk) || 0) + 1), 600); return out_({ok:false, error:'auth', reset:d.action === 'login' && !!(usr && usr.src === 'self' && usr.rq && usr.ra)}); }
   cache.remove(fk);
-  const me = {key:key, u:usr.u, name:usr.name, role:usr.role};
+  const me = {key:key, u:usr.u, name:usr.name, role:usr.role, mob:usr.mob, loc:usr.loc};
   const adminUsers = me.role === 'admin' ? Object.keys(users).map(k => ({u:users[k].u, name:users[k].name})) : [];
 
   if(d.action === 'login'){
-    let mig = null; if(me.role === 'admin'){ try{ mig = migrateLegacy_(); }catch(e){} }
-    return out_({ok:true, u:me.u, name:me.name, role:me.role, users:adminUsers, ver:VER, migrated:mig, src:usr.src, rec:!!(usr.rq && usr.ra)});
+    let mig = null; if(me.role === 'admin'){ try{ mig = migrateLegacy_(); }catch(e){} try{ restoreLog_(false); }catch(e){} }
+    return out_({ok:true, u:me.u, name:me.name, role:me.role, users:adminUsers, ver:VER, migrated:mig, src:usr.src, rec:!!(usr.rq && usr.ra), mob:usr.mob, loc:locOut_(usr.loc)});
   }
   if(d.action === 'account') return out_(account_(d, usr));
+  if(d.action === 'profile') return out_(profile_(d, usr));
+  if(d.action === 'adminclearloc') return out_(adminclearloc_(d, me, users));
   if(d.action === 'adminsetpin') return out_(adminsetpin_(d, me, users));
   if(d.action === 'users') return out_(userslist_(me, users));
   if(d.action === 'diag') return out_(diag_(me));
@@ -319,7 +367,7 @@ function doPost_(e){
     let mig = null; if(me.role === 'admin'){ try{ mig = migrateLegacy_(); }catch(e){} }   // जुन्या मास्टर टॅबमधील नोंदी (असतील तर) आधी एकत्र
     const r = export_(d, me); r.migrated = mig; return out_(r);
   }
-  if(d.action === 'workers') return out_(workers_(d));
+  if(d.action === 'workers') return out_(workers_(d, me));
   if(d.action === 'myvillages') return out_(myvillages_(d, me));
   if(d.action === 'mypdf') return out_(mypdf_(d, me, users));
   if(d.action === 'report') return out_(report_(d, me, users));
@@ -340,6 +388,7 @@ function doPost_(e){
 // नवीन नोंद. तोच अर्जदार (ग्रामपंचायत + जॉबकार्ड + अर्जदार क्र.) आधी नोंदवलेला असेल तर काहीही लिहिले जात नाही – "आधीच नोंदवलेला" असा संदेश जातो.
 // माहिती बदलायची असेल तर "दुरुस्ती" टॅब वापरायचा (तिथे जुनी ओळ बदलली जाते, नवी ओळ बनत नाही).
 function save_(d, me, users){
+  if(!inLoc_(me, d.gpE, d.village)) return WRONGVIL_(me);
   const A = sh_('Aadhaar Data', AH), B = sh_('Bank Data', BH);
   const av = A.getDataRange().getDisplayValues(), bv = B.getDataRange().getDisplayValues();
   const keepA = clusterA_(av).keep;
@@ -365,6 +414,7 @@ function save_(d, me, users){
 // चुकीची नोंद दुरुस्त करणे: जुनी ओळ नव्या माहितीने बदलते (नवी ओळ बनत नाही), जुनी माहिती "Edit History" मध्ये राहते, ओळीवर "Edited" खूण येते.
 // Family ID / अर्जदार / गाव बदलले तरी चालते, पण दुसऱ्या मजुराची नोंद त्याने मोडता येत नाही (तसे असेल तर 'conflict').
 function update_(d, me, users){
+  if(!inLoc_(me, d.rec.gpE, d.rec.village) || !inLoc_(me, d.orig.gpE, d.orig.village)) return WRONGVIL_(me);
   const A = sh_('Aadhaar Data', AH), B = sh_('Bank Data', BH);
   const av = A.getDataRange().getDisplayValues(), bv = B.getDataRange().getDisplayValues();
   const o = d.orig, r = d.rec;
@@ -401,6 +451,7 @@ function list_(d, me, users){
     if(!keep.has(i)) continue;
     const r = av[i], own = n_(r[8]);
     if(!admin && own !== me.key) continue;
+    if(!inLoc_(me, r[0], r[1])) continue;                 // कर्मचारी: फक्त स्वतःच्या गावाच्या नोंदी
     if(admin && by && own !== by) continue;
     if(d.key && !(n_(r[0]) === n_(d.key.gpE) && n_(r[2]) === n_(d.key.family) && n_(r[3]) === n_(d.key.applicant))) continue;   // एकाच नोंदीसाठी अचूक शोध
     const gpM = m3.get(n_(r[9]) + '|' + n_(r[10]) + '|' + n_(r[0])) || m1.get(n_(r[0])) || '';
@@ -515,28 +566,28 @@ function dedupe_(d, me){
   } finally { lock.releaseLock(); }
 }
 
-// कर्मचाऱ्याने स्वतः Username/PIN बनवणे – ओळ Users टॅबमध्ये आपोआप जाते
+// कर्मचाऱ्याने स्वतः Username/PIN/मोबाईल/गाव निवडून खाते बनवणे – ओळ Users टॅबमध्ये आपोआप जाते (नोंदणी कोड लागत नाही)
 function register_(d){
   const cache = CacheService.getScriptCache();
   if(+cache.get('regcnt') >= 60) return {ok:false, error:'limit'};
-  const u = n_(d.u), p = s_(d.p), name = s_(d.name);
+  const u = n_(d.u), p = s_(d.p), name = s_(d.name), mob = s_(d.mob);
   if(!/^[a-z0-9._]{3,20}$/.test(u)) return {ok:false, error:'badid'};
   if(pinErr_(p)) return {ok:false, error:'weak'};
   if(name.length < 3 || name.length > 40) return {ok:false, error:'badname'};
+  if(!/^[6-9]\d{9}$/.test(mob)) return {ok:false, error:'badmob'};
   if(RQ_.indexOf(s_(d.rq)) < 0) return {ok:false, error:'badrq'};
   if(normAns_(d.ra).length < 2) return {ok:false, error:'badans'};
+  const loc = findLoc_(d.j, d.t, d.g, d.v);
+  if(!loc) return {ok:false, error:'badloc'};
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try{
-    let need = '';
-    sh_('Settings', ['Setting','Value']).getDataRange().getValues().slice(1).forEach(r => { if(n_(r[0]) === 'registration code') need = s_(r[1]); });
-    if(need && s_(d.code) !== need){ cache.put('regcnt', String((+cache.get('regcnt') || 0) + 1), 3600); return {ok:false, error:'code'}; }
     const us = sh_('Users', UH);
     if(users_()[u]) return {ok:false, error:'exists'};
     const r = us.getLastRow() + 1;
-    us.getRange(r,1,1,7).setNumberFormat('@').setValues([[u, p, name, 'user', 'self', s_(d.rq), ansHash_(u, d.ra)]]);
+    us.getRange(r,1,1,12).setNumberFormat('@').setValues([[u, p, name, 'user', 'self', s_(d.rq), ansHash_(u, d.ra), mob, loc.j, loc.t, loc.g, loc.v]]);
     cache.put('regcnt', String((+cache.get('regcnt') || 0) + 1), 3600);
-    return {ok:true, u:u, name:name, role:'user', src:'self', rec:true};
+    return {ok:true, u:u, name:name, role:'user', src:'self', rec:true, mob:mob, loc:locOut_(loc)};
   } finally { lock.releaseLock(); }
 }
 
@@ -578,7 +629,11 @@ function mobSync_(me, d){
 // "नोंद झाली" = Aadhaar Data मध्ये त्या मजुराची नोंद आहे. ओळख: पूर्ण जॉबकार्ड+अर्जदार (नोंदीवर जॉबकार्ड असेल तर), किंवा ग्रामपंचायत+Family ID+अर्जदार –
 // गावाचे नाव वेगळे लिहिले असले तरी नोंद चुकत नाही.
 // d.extra = true (आणि ग्रामपंचायत दिलेली) असेल तर extra मध्ये त्या ग्रामपंचायतीच्या अशा नोंदी येतात ज्या मजूर यादीतील कोणाशीही जुळत नाहीत (PDF मध्ये दाखवण्यासाठी).
-function workers_(d){
+function workers_(d, me){
+  if(me.role !== 'admin'){                              // कर्मचारी: विनंतीत काहीही असले तरी फक्त स्वतःचे गाव
+    if(!me.loc) return {ok:false, error:'noloc'};
+    d = Object.assign({}, d, {jilha:me.loc.j, taluka:me.loc.t, gp:me.loc.g, village:me.loc.v});
+  }
   const j = n_(d.jilha), t = n_(d.taluka), g = n_(d.gp), v = n_(d.village);
   const W = sh_('Workers', WH), last = W.getLastRow();
   if(last < 2) return {ok:true, rows:[], extra:[]};
@@ -623,6 +678,7 @@ function workers_(d){
 
 // मजुराचा मोबाईल नंबर साठवणे (रिकामा = नंबर काढणे). नोंद आधीच झाली असेल तर Aadhaar/Bank शीटमधील नंबरही बदलतो.
 function setmobile_(d, me){
+  if(!inLoc_(me, d.gpE, d.village)) return WRONGVIL_(me);
   const m = s_(d.mobile);
   if(m && !/^[6-9]\d{9}$/.test(m)) return {ok:false, error:'मोबाईल नंबर १० अंकी असावा'};
   mobUpsert_(me, {jilha:d.jilha, taluka:d.taluka, gpE:d.gpE, gpM:d.gpM, village:d.village, jobcard:d.jobcard, applicant:d.applicant, name:d.name}, m);
@@ -650,6 +706,7 @@ function myvillages_(d, me){
   for(let i = 1; i < av.length; i++){ const r = av[i];
     if(!keep.has(i)) continue;
     if(who && n_(r[8]) !== who) continue;
+    if(!inLoc_(me, r[0], r[1])) continue;
     if(!s_(r[0]) && !s_(r[1]) && !s_(r[2])) continue;
     const vname = s_(r[1]) || NOVIL_, k = n_(r[0]) + '||' + n_(vname);       // लहान/मोठ्या अक्षरांचा फरक एकच गाव मानतो
     if(!cnt.has(k)) cnt.set(k, {gpE:s_(r[0]), village:vname, n:0});
@@ -671,6 +728,7 @@ function mypdf_(d, me, users){
     const r = av[i];
     if(!keep.has(i)) continue;
     if(who && n_(r[8]) !== who) continue;
+    if(!inLoc_(me, r[0], r[1])) continue;
     if(n_(r[1]) !== vil) continue;
     if(gp && n_(r[0]) !== gp) continue;
     const gpM = m3.get(n_(r[9]) + '|' + n_(r[10]) + '|' + n_(r[0])) || m1.get(n_(r[0])) || '';
@@ -747,6 +805,7 @@ function myedits_(d, me, users){
     const r = lv[i], act = s_(r[2]);
     if(act !== 'edit' && act !== 'replace') continue;
     if(who && n_(r[1]) !== who) continue;
+    if(!inLoc_(me, r[3], r[4])) continue;
     const t = r[0] instanceof Date ? r[0] : new Date(r[0]);
     res.push({time: isNaN(t.getTime()) ? s_(r[0]) : Utilities.formatDate(t, tz, 'yyyy-MM-dd HH:mm'), by: nameOf_(users, r[1]),
       act: ACT_[act] || act, gp: s_(r[3]), village: s_(r[4]), family: s_(r[5]), applicant: s_(r[6]), name: s_(r[7]), details: s_(r[8])});
@@ -764,6 +823,7 @@ function mymobiles_(d, me, users){
       const r = v[i];
       if(!s_(r[8])) continue;
       if(who && n_(r[9]) !== who) continue;
+      if(!inLoc_(me, r[2], r[4])) continue;
       total++;
       if(res.length < 200) res.push({gpE:r[2], gpM:r[3], village:r[4], jobcard:r[5], applicant:r[6], name:r[7], mobile:r[8], by:nameOf_(users, r[9]), time:r[10]});
     }
@@ -828,7 +888,7 @@ function migrateLegacy_(){
       old.setName(nn);
       res[name] = {found:rows.length, added:add.length};
     });
-    CacheService.getScriptCache().removeAll(DATA_TABS.map(n => 'mig4_' + n));
+    CacheService.getScriptCache().removeAll(DATA_TABS.map(n => 'mig5_' + n));
   } finally { lock.releaseLock(); }
   return res;
 }
@@ -853,4 +913,42 @@ function diag_(me){
     data:{aadhaar:cnt(ds,'Aadhaar Data'), bank:cnt(ds,'Bank Data'), mobile:cnt(ds,'Mobile Data'), log:cnt(ds,'Log')},
     entries:rows, dupA:dupA, dupNameA:dupNameA, dupB:dupB, withHelper:withHelper, noOwner:noOwner, legacy:legacy, oldTabs:oldTabs,
     gps:[...gp.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(x => ({gp:x[0], n:x[1]})), gpCount:gp.size};
+}
+
+// ===================== Log शीट गायब/रिकामी झाली तर पुन्हा बनवणे =====================
+// कारण १: मास्टर फाइलमधील जुना \"Log\" टॅब migrateLegacy_ ने \"OLD – Log\" असे नाव बदलून ठेवला असू शकतो.
+// कारण २: Log टॅब डिलीट झाला असेल तर तो रिकामा नवा बनतो आणि अहवाल (कामाचे अहवाल / दुरुस्त केलेल्या नोंदी) रिकामे दिसतात.
+// ही फंक्शन्स Log रिकामी असेल तेव्हाच (दुबार न करता) (अ) \"OLD – Log\" टॅबमधील ओळी परत आणते, मग (आ) Aadhaar Data व Edit History वरून नोंदी पुन्हा बनवते.
+// Aadhaar/Bank डेटाला हात लावत नाही. Admin लॉगिन करताच Log रिकामी असेल तर आपोआप चालते; हवे तर Apps Script मध्ये restoreLog() स्वतः Run करा.
+function restoreLog(){ Logger.log(JSON.stringify(restoreLog_(true))); }
+function restoreLog_(force){
+  const lg = sh_('Log', LH);
+  if(!force && lg.getLastRow() > 1) return {skipped:true};
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try{
+    const have = new Set(), add = [], tz = 'Asia/Kolkata';
+    const key = r => [r[0] instanceof Date ? r[0].getTime() : s_(r[0]), r[1], r[2], r[5], r[6]].map(n_).join('|');
+    if(lg.getLastRow() > 1) lg.getRange(2, 1, lg.getLastRow() - 1, LH.length).getValues().forEach(r => have.add(key(r)));
+    const push = r => { const k = key(r); if(!have.has(k)){ have.add(k); add.push(r); } };
+    let fromOld = 0;
+    SpreadsheetApp.getActiveSpreadsheet().getSheets().filter(x => /^OLD . Log/.test(x.getName())).forEach(o => {
+      legacyRows_(o, LH, true).forEach(r => { push(r); fromOld++; });
+    });
+    let fromData = 0;
+    if(!add.length && lg.getLastRow() <= 1){
+      const av = sh_('Aadhaar Data', AH).getDataRange().getDisplayValues();
+      for(let i = 1; i < av.length; i++){ const r = av[i];
+        if(!s_(r[0]) && !s_(r[2]) && !s_(r[4])) continue;
+        const t = s_(r[13]) ? new Date(s_(r[13]).replace(' ', 'T') + '+05:30') : new Date();
+        push([isNaN(t.getTime()) ? new Date() : t, s_(r[8]), n_(r[12]) === 'edited' ? 'edit' : 'new', r[0], r[1], r[2], r[3], r[4],
+          'Log पुन्हा बनवला (Aadhaar Data वरून)' + (s_(r[13]) ? '' : ' – वेळ माहीत नाही')]); fromData++; }
+      const hv = sh_('Edit History', HH).getDataRange().getValues();
+      for(let i = 1; i < hv.length; i++){ const r = hv[i];
+        if(n_(r[2]).indexOf('edited') !== 0) continue;
+        const t = new Date(s_(r[0]).replace(' ', 'T') + ':00+05:30');
+        push([isNaN(t.getTime()) ? new Date() : t, s_(r[1]), 'edit', r[3], r[4], r[5], r[6], r[7], 'Edit History वरून']); fromData++; }
+    }
+    if(add.length) lg.getRange(lg.getLastRow() + 1, 1, add.length, LH.length).setValues(add);
+    return {added:add.length, fromOldTab:fromOld, fromData:fromData};
+  } finally { lock.releaseLock(); }
 }
